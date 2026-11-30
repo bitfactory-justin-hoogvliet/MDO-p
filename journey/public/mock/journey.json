@@ -1,0 +1,1197 @@
+{
+  "client": {
+    "name": "Mevr. A. de Vries",
+    "birthDate": "1941-03-14",
+    "recordNumber": "DEMO-00123",
+    "ward": "Somatiek, afdeling De Linde",
+    "diagnoses": ["Dementie (vasculair)", "Hypertensie"],
+    "family": {
+      "ward": "Afdeling De Linde",
+      "diagnoses": ["Dementie door slecht werkende bloedvaten in de hersenen", "Hoge bloeddruk"]
+    }
+  },
+  "admissionDate": "2023-05-15",
+  "referenceDate": "2026-10-22",
+  "lifeStory": [
+    {
+      "id": "ls01",
+      "text": "Geboren in 1941 in Zwolle.",
+      "eventId": "e05"
+    },
+    {
+      "id": "ls02",
+      "text": "Woonde tot 2023 zelfstandig in Zwolle.",
+      "eventId": "e05"
+    },
+    {
+      "id": "ls03",
+      "text": "Werkte dertig jaar als naaister bij een confectieatelier.",
+      "eventId": "e06"
+    },
+    {
+      "id": "ls04",
+      "text": "Gehuwd met Henk, overleden in 2015; twee dochters.",
+      "eventId": "e06"
+    },
+    {
+      "id": "ls05",
+      "text": "Houdt van rustige, vaste routines.",
+      "eventId": "e07"
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "title": "Voor de opname",
+      "from": "2021-03-01",
+      "to": "2023-05-14",
+      "careLevel": 2,
+      "careNeed": "Thuiszorg die steeds verder wordt opgevoerd, met de dochters als mantelzorgers.",
+      "summary": "Eerste geheugenklachten, de diagnose vasculaire dementie en een thuissituatie die niet meer veilig genoeg is.",
+      "family": {
+        "summary": "Eerste geheugenklachten, de diagnose dementie en een thuissituatie die niet meer veilig genoeg is."
+      }
+    },
+    {
+      "id": "p2",
+      "title": "Opname en wennen",
+      "from": "2023-05-15",
+      "to": "2023-10-31",
+      "careLevel": 4,
+      "careNeed": "24-uurszorg met een vaste verzorgende en veel aandacht voor vertrouwde routines.",
+      "summary": "Verhuizing naar De Linde, het levensverhaal wordt opgesteld en mevrouw went aan de nieuwe omgeving."
+    },
+    {
+      "id": "p3",
+      "title": "Stabiele periode",
+      "from": "2023-11-01",
+      "to": "2025-06-30",
+      "careLevel": 3,
+      "careNeed": "Begeleiding bij het dagritme; mevrouw doet veel zelf en doet mee aan activiteiten.",
+      "summary": "Een rustige periode met vaste routines, activiteiten die passen en een langzaam afnemende mobiliteit."
+    },
+    {
+      "id": "p4",
+      "title": "Toenemende zorgbehoefte",
+      "from": "2025-07-01",
+      "to": "2027-03-31",
+      "careLevel": 4,
+      "careNeed": "Hulp bij wassen en aankleden, extra toezicht 's avonds en 's nachts, aandacht voor voeding en pijn.",
+      "summary": "Meer desoriëntatie, hulp bij dagelijkse handelingen en nieuwe signalen die het MDO vraagt om te bespreken.",
+      "family": {
+        "summary": "Mevrouw raakt vaker in de war, heeft meer hulp nodig bij dagelijkse dingen en er zijn nieuwe zorgen die het team bespreekt."
+      }
+    },
+    {
+      "id": "p5",
+      "title": "Palliatieve fase",
+      "from": "2027-04-01",
+      "to": "2027-10-31",
+      "careLevel": 5,
+      "careNeed": "Zorg gericht op comfort, met vaste gezichten, muziek en rust.",
+      "summary": "Indicatief: de zorg verschuift van functioneren naar comfort en kwaliteit van leven.",
+      "family": {
+        "title": "Fase van comfort en rust",
+        "summary": "Dit is een verwachting: de zorg richt zich steeds meer op comfort en een fijne tijd."
+      }
+    },
+    {
+      "id": "p6",
+      "title": "Einde verblijf en nazorg",
+      "from": "2027-11-01",
+      "to": "2027-12-31",
+      "careLevel": 2,
+      "careNeed": "Aandacht voor de nabestaanden.",
+      "summary": "Indicatief: het verblijf eindigt en de dochters krijgen nazorg.",
+      "family": {
+        "summary": "Dit is een verwachting: het verblijf eindigt en de dochters krijgen nazorg."
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "id": "gewicht",
+      "name": "Gewicht",
+      "unit": "kg",
+      "explanation": "Tot oktober 2026 werd per kwartaal of half jaar gewogen; in het MDO van 09-10-2026 is wekelijks wegen afgesproken.",
+      "values": [
+        {
+          "date": "2023-05-15",
+          "value": 64
+        },
+        {
+          "date": "2023-10-31",
+          "value": 65
+        },
+        {
+          "date": "2024-03",
+          "value": 65
+        },
+        {
+          "date": "2024-11",
+          "value": 64.5
+        },
+        {
+          "date": "2025-06",
+          "value": 63.5
+        },
+        {
+          "date": "2026-02",
+          "value": 62
+        },
+        {
+          "date": "2026-08-28",
+          "value": 61
+        },
+        {
+          "date": "2026-10-09",
+          "value": 58
+        },
+        {
+          "date": "2026-10-16",
+          "value": 58.5
+        }
+      ],
+      "family": {
+        "explanation": "Tot oktober 2026 werd mevrouw een paar keer per jaar gewogen. In het teamoverleg van 9 oktober is afgesproken haar elke week te wegen."
+      }
+    },
+    {
+      "id": "mmse",
+      "name": "MMSE",
+      "unit": "van 30 punten",
+      "explanation": "Korte geheugentest; een lager getal betekent meer cognitieve achteruitgang.",
+      "values": [
+        {
+          "date": "2022-02",
+          "value": 24
+        },
+        {
+          "date": "2023-05-15",
+          "value": 21
+        },
+        {
+          "date": "2023-10-31",
+          "value": 21
+        },
+        {
+          "date": "2024-11",
+          "value": 20
+        },
+        {
+          "date": "2025-09",
+          "value": 18
+        },
+        {
+          "date": "2026-10-09",
+          "value": 16
+        }
+      ]
+    },
+    {
+      "id": "katz-adl",
+      "name": "Katz-ADL",
+      "unit": "van 6 punten",
+      "explanation": "Zelfstandigheid bij dagelijkse handelingen; 6 is volledig zelfstandig, een lager getal betekent meer hulp.",
+      "values": [
+        {
+          "date": "2021-03",
+          "value": 6
+        },
+        {
+          "date": "2023-05-15",
+          "value": 4
+        },
+        {
+          "date": "2024-11",
+          "value": 4
+        },
+        {
+          "date": "2025-06",
+          "value": 3
+        },
+        {
+          "date": "2026-10-09",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "e01",
+      "date": "2021-03",
+      "title": "Eerste geheugenklachten",
+      "type": "Gesprek",
+      "status": "gebeurd",
+      "domains": ["medisch", "familie"],
+      "description": "De dochters merken dat mevrouw afspraken vergeet en rekeningen laat liggen. De huisarts verwijst door naar de geheugenpoli.",
+      "involved": ["Huisarts", "dochters"],
+      "changes": [
+        {
+          "from": "Zelfstandig en betrouwbaar met afspraken en geld",
+          "to": "Vergeet afspraken en heeft hulp nodig bij financiën",
+          "domain": "welzijn"
+        }
+      ],
+      "decisions": [],
+      "family": {
+        "description": "De dochters merken dat mevrouw afspraken vergeet en rekeningen laat liggen. De huisarts stuurt haar door naar een geheugenspreekuur in het ziekenhuis."
+      }
+    },
+    {
+      "id": "e02",
+      "date": "2022-02",
+      "title": "Diagnose vasculaire dementie",
+      "type": "Diagnose",
+      "status": "gebeurd",
+      "domains": ["medisch"],
+      "description": "Na een CT-scan en neuropsychologisch onderzoek stelt de geriater vasculaire dementie vast, naast de al bekende hypertensie. De bloeddrukbehandeling wordt aangescherpt.",
+      "involved": ["Geriater", "huisarts", "dochters"],
+      "changes": [
+        {
+          "from": "Geheugenklachten zonder verklaring",
+          "to": "Diagnose vasculaire dementie",
+          "domain": "medisch",
+          "family": {
+            "to": "Diagnose dementie (door de bloedvaten in de hersenen)"
+          }
+        }
+      ],
+      "decisions": [],
+      "family": {
+        "title": "Diagnose dementie",
+        "description": "Na een hersenscan en geheugentesten stelt de ouderenarts vast dat mevrouw dementie heeft, doordat de bloedvaten in haar hersenen minder goed werken. Ze had al een hoge bloeddruk; die wordt beter behandeld.",
+        "involved": ["Ouderenarts in het ziekenhuis", "huisarts", "dochters"]
+      }
+    },
+    {
+      "id": "e03",
+      "date": "2023-03",
+      "title": "Thuis wonen is niet meer veilig",
+      "type": "Incident",
+      "status": "gebeurd",
+      "domains": ["gedrag", "familie"],
+      "description": "Mevrouw dwaalt 's avonds buiten rond en laat meermaals het gasfornuis aanstaan. De thuiszorg komt al drie keer per dag en de dochters raken overbelast.",
+      "involved": ["Thuiszorg", "casemanager dementie", "dochters"],
+      "changes": [
+        {
+          "from": "Zelfstandig wonen met thuiszorg",
+          "to": "Wonen niet meer veilig",
+          "domain": "gedrag"
+        }
+      ],
+      "decisions": [],
+      "family": {
+        "involved": ["Thuiszorg", "vaste begeleider bij dementie", "dochters"]
+      }
+    },
+    {
+      "id": "e04",
+      "date": "2023-04",
+      "title": "Gesprek over verhuizing",
+      "type": "Gesprek",
+      "status": "gebeurd",
+      "domains": ["familie", "medisch"],
+      "description": "De huisarts, de casemanager en de dochters bespreken een verhuizing naar een verpleeghuis. De Wlz-indicatie wordt aangevraagd en een plek in De Linde komt beschikbaar.",
+      "involved": ["Huisarts", "casemanager dementie", "dochters"],
+      "changes": [],
+      "decisions": [],
+      "family": {
+        "description": "De huisarts, de vaste begeleider bij dementie en de dochters bespreken een verhuizing naar een verpleeghuis. De toestemming voor langdurige zorg wordt aangevraagd en er komt een plek vrij in De Linde.",
+        "involved": ["Huisarts", "vaste begeleider bij dementie", "dochters"]
+      }
+    },
+    {
+      "id": "e05",
+      "date": "2023-05-15",
+      "title": "Opname in De Linde",
+      "type": "Opname",
+      "status": "gebeurd",
+      "domains": ["welzijn", "adl", "familie", "levensverhaal"],
+      "description": "Mevrouw verhuist naar afdeling De Linde (Somatiek). Een vaste verzorgende ontvangt haar samen met haar dochters.",
+      "involved": ["Verpleegkundige", "maatschappelijk werker", "dochters"],
+      "changes": [
+        {
+          "from": "Zelfstandig wonen in Zwolle",
+          "to": "24-uurszorg op afdeling De Linde",
+          "domain": "welzijn"
+        },
+        {
+          "from": "Hulp bij financiën en medicatie",
+          "to": "Hulp bij wassen, aankleden en medicatie",
+          "domain": "adl",
+          "family": {
+            "from": "Hulp bij geldzaken en medicijnen",
+            "to": "Hulp bij wassen, aankleden en medicijnen"
+          }
+        }
+      ],
+      "decisions": [],
+      "family": {
+        "description": "Mevrouw verhuist naar afdeling De Linde. Een vaste verzorgende ontvangt haar samen met haar dochters."
+      }
+    },
+    {
+      "id": "e06",
+      "date": "2023-06-05",
+      "title": "Intakegesprek en eerste levensverhaal",
+      "type": "Gesprek",
+      "status": "gebeurd",
+      "domains": ["levensverhaal", "welzijn"],
+      "description": "Samen met de dochters wordt het levensverhaal opgeschreven. Het zorgleefplan wordt gebouwd rond vaste routines en vertrouwde dingen op de kamer.",
+      "involved": ["Verpleegkundige", "maatschappelijk werker", "dochters"],
+      "changes": [],
+      "decisions": [],
+      "family": {
+        "description": "Samen met de dochters wordt het levensverhaal opgeschreven. Het zorgplan wordt gebouwd rond vaste routines en vertrouwde dingen op de kamer."
+      }
+    },
+    {
+      "id": "e07",
+      "date": "2023-07-03",
+      "title": "Eerste MDO: wennen aan De Linde",
+      "type": "MDO",
+      "status": "gebeurd",
+      "domains": ["gedrag", "welzijn"],
+      "description": "Mevrouw is de eerste weken zoekend en vraagt regelmatig naar huis, vooral aan het eind van de middag. Het team bespreekt hoe ze zich veiliger kan voelen.",
+      "involved": [
+        "Specialist ouderengeneeskunde",
+        "verpleegkundige",
+        "psycholoog",
+        "maatschappelijk werker"
+      ],
+      "changes": [
+        {
+          "from": "Zoekend en vraagt naar huis",
+          "to": "Herkent vaste gezichten en vertrouwt het dagritme",
+          "domain": "gedrag"
+        }
+      ],
+      "decisions": [
+        "Een vaste verzorgende per dienst en eigen spulletjes en foto's op de kamer.",
+        "Dagritme zoveel mogelijk gelijk houden aan thuis."
+      ],
+      "family": {
+        "title": "Eerste teamoverleg: wennen aan De Linde",
+        "involved": [
+          "Arts van het verpleeghuis",
+          "verpleegkundige",
+          "psycholoog",
+          "maatschappelijk werker"
+        ]
+      }
+    },
+    {
+      "id": "e08",
+      "date": "2023-10",
+      "title": "Evaluatie wenperiode",
+      "type": "Evaluatie",
+      "status": "gebeurd",
+      "domains": ["welzijn", "gedrag"],
+      "description": "Mevrouw slaapt door, eet goed en komt zelf naar de koffieochtend. De dochters zien dat ze rustiger is.",
+      "involved": ["Verpleegkundige", "psycholoog", "dochters"],
+      "changes": [
+        {
+          "from": "Onzeker en zoekend",
+          "to": "Ingeburgerd met een vast dagritme",
+          "domain": "welzijn"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "id": "e09",
+      "date": "2024-03",
+      "title": "Deelname aan koffieochtend en wandelgroep",
+      "type": "Verandering",
+      "status": "gebeurd",
+      "domains": ["welzijn", "pijn-mobiliteit"],
+      "description": "Mevrouw doet wekelijks mee aan de koffieochtend en de wandelgroep. Ze lacht veel en loopt zelfstandig.",
+      "involved": ["Activiteitenbegeleider", "fysiotherapeut"],
+      "changes": [
+        {
+          "from": "Weinig activiteiten buiten de kamer",
+          "to": "Wekelijks koffieochtend en wandelgroep",
+          "domain": "welzijn"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "id": "e10",
+      "date": "2024-11",
+      "title": "Jaarlijkse evaluatie zorgleefplan",
+      "type": "Evaluatie",
+      "status": "gebeurd",
+      "domains": ["medisch", "pijn-mobiliteit"],
+      "description": "De bloeddruk is stabiel. Mevrouw loopt nog goed, maar wat onzekerder en met een rollator. Vergeetachtigheid neemt langzaam toe.",
+      "involved": ["Specialist ouderengeneeskunde", "fysiotherapeut", "verpleegkundige"],
+      "changes": [
+        {
+          "from": "Loopt zelfstandig",
+          "to": "Loopt met een rollator",
+          "domain": "pijn-mobiliteit"
+        }
+      ],
+      "decisions": [],
+      "family": {
+        "title": "Jaarlijkse bespreking van het zorgplan",
+        "involved": ["Arts van het verpleeghuis", "fysiotherapeut", "verpleegkundige"]
+      }
+    },
+    {
+      "id": "e11",
+      "date": "2025-06",
+      "title": "Meer hulp bij persoonlijke verzorging",
+      "type": "Verandering",
+      "status": "gebeurd",
+      "domains": ["adl"],
+      "description": "Douchen en aankleden lukken niet meer zelfstandig. De verzorging neemt over, met behoud van wat mevrouw zelf nog kan.",
+      "involved": ["Verpleegkundige", "fysiotherapeut"],
+      "changes": [
+        {
+          "from": "Wast en kleedt zich zelfstandig aan",
+          "to": "Hulp bij wassen en aankleden",
+          "domain": "adl"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "id": "e12",
+      "date": "2025-09",
+      "title": "Meer desoriëntatie",
+      "type": "Verandering",
+      "status": "gebeurd",
+      "domains": ["gedrag"],
+      "description": "Aan het eind van de middag raakt mevrouw soms de weg kwijt op de afdeling en vraagt ze naar haar man.",
+      "involved": ["Verpleegkundige", "psycholoog"],
+      "changes": [
+        {
+          "from": "Vindt zelf de weg op de afdeling",
+          "to": "Raakt 's avonds soms de weg kwijt",
+          "domain": "gedrag"
+        }
+      ],
+      "decisions": [],
+      "family": {
+        "title": "Vaker in de war"
+      }
+    },
+    {
+      "id": "e13",
+      "date": "2026-02",
+      "title": "Gesprek met de dochters over wat belangrijk is",
+      "type": "Gesprek",
+      "status": "gebeurd",
+      "domains": ["familie", "levensverhaal"],
+      "description": "De dochters vertellen wat hun moeder belangrijk is: muziek, brood, vaste gezichten. Ze willen dat het team daar bij nieuwe keuzes rekening mee houdt.",
+      "involved": ["Maatschappelijk werker", "dochters"],
+      "changes": [],
+      "decisions": []
+    },
+    {
+      "id": "e14",
+      "date": "2026-08",
+      "title": "Gewicht begint te dalen",
+      "type": "Verandering",
+      "status": "gebeurd",
+      "domains": ["voeding"],
+      "description": "Mevrouw laat 's middags steeds vaker eten staan. In zes weken tijd valt ze drie kilo af.",
+      "involved": ["Verpleegkundige", "diëtist"],
+      "changes": [
+        {
+          "from": "Eet goed met stabiel gewicht",
+          "to": "Laat 's middags eten staan en valt 3 kg af",
+          "domain": "voeding"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "id": "e15",
+      "date": "2026-09-18",
+      "title": "Mevrouw loopt 's nachts rond",
+      "type": "Incident",
+      "status": "gebeurd",
+      "domains": ["gedrag"],
+      "description": "Sinds ongeveer drie weken is mevrouw 's nachts onrustig. Ze loopt tussen één en vier uur rond en zoekt naar haar man.",
+      "involved": ["Verpleegkundige"],
+      "changes": [
+        {
+          "from": "Slaapt 's nachts door",
+          "to": "Loopt 's nachts rond en zoekt haar man",
+          "domain": "gedrag"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "id": "e16",
+      "date": "2026-09-25",
+      "title": "Kamerverhuizing naar de gangzijde",
+      "type": "Verandering",
+      "status": "gebeurd",
+      "domains": ["gedrag", "welzijn"],
+      "description": "Mevrouw krijgt een kamer aan de gangzijde. Daar is 's avonds meer licht en geluid.",
+      "involved": ["Verpleegkundige"],
+      "changes": [
+        {
+          "from": "Rustige kamer aan de tuinzijde",
+          "to": "Kamer aan de gangzijde met meer licht en geluid",
+          "domain": "welzijn"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "id": "e17",
+      "date": "2026-10-09",
+      "title": "MDO: nachtelijke onrust, voeding, pijn en dagbesteding",
+      "type": "MDO",
+      "status": "gebeurd",
+      "domains": ["gedrag", "voeding", "pijn-mobiliteit", "welzijn", "levensverhaal"],
+      "description": "Het team bespreekt vier onderwerpen: de nachtelijke onrust, het gewichtsverlies, de pijn bij het opstaan en de wens van mevrouw om weer iets met haar handen te doen. Het levensverhaal krijgt nieuwe aanvullingen.",
+      "involved": [
+        "Specialist ouderengeneeskunde",
+        "verpleegkundige",
+        "psycholoog",
+        "diëtist",
+        "fysiotherapeut",
+        "maatschappelijk werker"
+      ],
+      "changes": [
+        {
+          "from": "Levensverhaal van 5 zinnen",
+          "to": "5 aanvullingen voorgesteld (koor, bakkerij, naaien en breien)",
+          "domain": "levensverhaal"
+        }
+      ],
+      "decisions": [],
+      "mdo": {
+        "participants": [
+          {
+            "name": "Dr. M. Bakker",
+            "role": "Specialist ouderengeneeskunde",
+            "family": {
+              "role": "Arts van het verpleeghuis"
+            }
+          },
+          {
+            "name": "S. Yilmaz",
+            "role": "Verpleegkundige"
+          },
+          {
+            "name": "L. de Wit",
+            "role": "Psycholoog"
+          },
+          {
+            "name": "P. Hendriks",
+            "role": "Diëtist"
+          },
+          {
+            "name": "R. Smit",
+            "role": "Fysiotherapeut"
+          },
+          {
+            "name": "F. Kuipers",
+            "role": "Maatschappelijk werker"
+          }
+        ],
+        "topics": [
+          {
+            "title": "Nachtelijke onrust",
+            "problem": "Mevrouw is sinds ongeveer drie weken 's nachts onrustig, loopt rond tussen één en vier uur en zoekt naar haar man.",
+            "contributions": [
+              {
+                "speaker": "Yilmaz",
+                "text": "Medicatie is gelijk gebleven; de kamer is twee weken geleden verplaatst naar de gangzijde (meer licht en geluid 's avonds)."
+              },
+              {
+                "speaker": "De Wit",
+                "text": "Ook aan het eind van de middag onzeker; een vast avondritueel met rustige muziek kan helpen."
+              }
+            ],
+            "decision": "Geen medicatie erbij. Kamer terug naar de rustige kant als daar plek is, avondritueel met muziek, evaluatie over twee weken.",
+            "actions": [
+              {
+                "description": "Avondritueel met rustige koorliederen opnemen in het zorgplan",
+                "owner": "S. Yilmaz",
+                "deadline": "2026-10-16",
+                "status": "afgerond",
+                "completedOn": "2026-10-15"
+              },
+              {
+                "description": "Lijstje met koorliederen maken samen met de dochter",
+                "owner": "L. de Wit",
+                "deadline": "2026-10-16",
+                "status": "open"
+              }
+            ],
+            "transcriptRange": "00:15-02:40",
+            "snomed": [
+              {
+                "code": "193462001",
+                "term": "Slapeloosheid (insomnia)"
+              },
+              {
+                "code": "DEMO-1001",
+                "term": "Nachtelijke rusteloosheid"
+              },
+              {
+                "code": "DEMO-1002",
+                "term": "Desoriëntatie in de nacht"
+              }
+            ],
+            "family": {
+              "decision": "Geen extra medicijnen. Mevrouw gaat terug naar een rustige kamer als die vrijkomt, krijgt een vast avondritueel met muziek, en over twee weken kijken we hoe het gaat."
+            }
+          },
+          {
+            "title": "Gewichtsverlies en voeding",
+            "problem": "Mevrouw is in zes weken drie kilo afgevallen; ze eet 's middags weinig omdat het brood niet smaakt zoals thuis.",
+            "contributions": [
+              {
+                "speaker": "Hendriks",
+                "text": "Ontbijt gaat goed, 's middags blijft veel staan."
+              },
+              {
+                "speaker": "Yilmaz",
+                "text": "Haar man Henk was bakker en zijzelf bakte ook graag."
+              }
+            ],
+            "decision": "Wekelijks wegen; vers brood, favoriete zoete broodjes en verrijkte tussendoortjes aanbieden.",
+            "actions": [
+              {
+                "description": "Voedingsadvies opstellen",
+                "owner": "P. Hendriks",
+                "deadline": "2026-10-15",
+                "status": "afgerond",
+                "completedOn": "2026-10-15"
+              },
+              {
+                "description": "Wekelijks wegen en vastleggen",
+                "owner": "S. Yilmaz",
+                "status": "open"
+              }
+            ],
+            "transcriptRange": "03:05-04:50",
+            "snomed": [
+              {
+                "code": "89362005",
+                "term": "Gewichtsverlies (weight loss)"
+              },
+              {
+                "code": "DEMO-1010",
+                "term": "Onbedoeld gewichtsverlies bij ouderen"
+              }
+            ],
+            "family": {
+              "decision": "Elke week wegen; vers brood, haar favoriete zoete broodjes en extra voedzame tussendoortjes."
+            }
+          },
+          {
+            "title": "Pijn bij opstaan",
+            "problem": "Mevrouw trekt een grimas bij het opstaan uit de stoel en geeft aan dat haar heup pijn doet, vooral 's morgens.",
+            "contributions": [
+              {
+                "speaker": "Smit",
+                "text": "Pijn vooral bij opstaan 's morgens; mobilisatie volgende week nog eens bekijken."
+              }
+            ],
+            "actions": [
+              {
+                "description": "Een week lang de pijnscore bijhouden",
+                "status": "afgerond",
+                "completedOn": "2026-10-16"
+              }
+            ],
+            "transcriptRange": "05:05-05:59",
+            "snomed": [
+              {
+                "code": "DEMO-1020",
+                "term": "Pijn in de heup"
+              },
+              {
+                "code": "22253000",
+                "term": "Pijn (pain)"
+              }
+            ]
+          },
+          {
+            "title": "Dagbesteding",
+            "problem": "Mevrouw wil graag weer iets met haar handen doen.",
+            "contributions": [
+              {
+                "speaker": "Kuipers",
+                "text": "De dochter stelde naaien of breien voor, dat deed ze vroeger veel."
+              },
+              {
+                "speaker": "De Wit",
+                "text": "Een wekelijks handwerkgroepje past hierbij."
+              }
+            ],
+            "decision": "Mevrouw aanmelden voor de handwerkgroep.",
+            "actions": [
+              {
+                "description": "Mevrouw aanmelden voor de wekelijkse handwerkgroep",
+                "owner": "F. Kuipers",
+                "deadline": "2026-10-14",
+                "status": "afgerond",
+                "completedOn": "2026-10-13"
+              }
+            ],
+            "transcriptRange": "06:00-07:00",
+            "snomed": [
+              {
+                "code": "DEMO-1030",
+                "term": "Behoefte aan zinvolle dagbesteding"
+              },
+              {
+                "code": "DEMO-1031",
+                "term": "Deelname aan groepsactiviteit"
+              }
+            ],
+            "family": {
+              "title": "Bezigheden"
+            }
+          }
+        ],
+        "lifeStoryProposals": [
+          {
+            "kind": "nieuw",
+            "proposed": "Zong vroeger in het kerkkoor en houdt van rustige koorliederen.",
+            "source": "01:58"
+          },
+          {
+            "kind": "nieuw",
+            "proposed": "Haar man Henk was bakker en zijzelf bakte graag brood.",
+            "source": "03:35"
+          },
+          {
+            "kind": "vervangt",
+            "current": "Houdt van rustige, vaste routines.",
+            "proposed": "Houdt van vaste routines, maar raakt 's avonds de weg kwijt als het onrustig wordt.",
+            "source": "01:20"
+          },
+          {
+            "kind": "tegenstrijdig",
+            "current": "Werkte dertig jaar als naaister bij een confectieatelier.",
+            "proposed": "Werkte twintig jaar als naaister en daarna negen jaar in de bakkerij van haar man.",
+            "source": "04:10"
+          },
+          {
+            "kind": "nieuw",
+            "proposed": "Naaien en breien deed ze vroeger veel en vindt ze nog fijn om te doen.",
+            "source": "06:08"
+          }
+        ]
+      },
+      "family": {
+        "title": "Teamoverleg: onrust in de nacht, eten, pijn en bezigheden",
+        "involved": [
+          "Arts van het verpleeghuis",
+          "verpleegkundige",
+          "psycholoog",
+          "diëtist",
+          "fysiotherapeut",
+          "maatschappelijk werker"
+        ]
+      }
+    },
+    {
+      "id": "e18",
+      "date": "2026-10-16",
+      "title": "Eerste acties uit het MDO uitgevoerd",
+      "type": "Verandering",
+      "status": "gebeurd",
+      "domains": ["gedrag", "voeding", "pijn-mobiliteit", "welzijn"],
+      "description": "Het avondritueel met koorliederen staat in het zorgplan, het voedingsadvies is klaar en mevrouw is aangemeld voor de handwerkgroep. Het lijstje met koorliederen is nog niet af.",
+      "involved": ["Verpleegkundige", "diëtist", "maatschappelijk werker", "psycholoog"],
+      "changes": [],
+      "decisions": [],
+      "family": {
+        "title": "Eerste afspraken uit het teamoverleg uitgevoerd"
+      }
+    },
+    {
+      "id": "e19",
+      "date": "2026-10-23",
+      "title": "Evaluatie-MDO: besluiten van 9 oktober",
+      "type": "MDO",
+      "status": "gepland",
+      "domains": ["gedrag", "voeding", "pijn-mobiliteit", "welzijn"],
+      "description": "Twee weken na het MDO wordt gekeken of de nachtelijke onrust afneemt, het gewicht stabiliseert, de pijn in kaart is en de handwerkgroep bevalt.",
+      "involved": [
+        "Specialist ouderengeneeskunde",
+        "verpleegkundige",
+        "psycholoog",
+        "diëtist",
+        "fysiotherapeut",
+        "maatschappelijk werker"
+      ],
+      "changes": [],
+      "decisions": [],
+      "family": {
+        "title": "Teamoverleg: hoe gaat het sinds 9 oktober?",
+        "description": "Twee weken na het teamoverleg kijken we of de onrust in de nacht afneemt, het gewicht gelijk blijft, de pijn duidelijk is en de handwerkgroep bevalt.",
+        "involved": [
+          "Arts van het verpleeghuis",
+          "verpleegkundige",
+          "psycholoog",
+          "diëtist",
+          "fysiotherapeut",
+          "maatschappelijk werker"
+        ]
+      }
+    },
+    {
+      "id": "e20",
+      "date": "2027-03",
+      "title": "Gesprek over zorgdoelen en wensen voor later",
+      "type": "Gesprek",
+      "status": "verwacht",
+      "domains": ["familie", "medisch"],
+      "description": "Indicatief. Met de dochters worden zorgdoelen herzien en wensen voor de laatste levensfase vastgelegd (advance care planning).",
+      "involved": ["Specialist ouderengeneeskunde", "psycholoog", "dochters"],
+      "changes": [],
+      "decisions": [],
+      "family": {
+        "description": "Dit is een verwachting. Samen met de dochters bespreken we opnieuw wat belangrijk is in de zorg, en leggen we wensen voor de laatste levensfase vast.",
+        "involved": ["Arts van het verpleeghuis", "psycholoog", "dochters"]
+      }
+    },
+    {
+      "id": "e21",
+      "date": "2027-04",
+      "title": "Zorg verschuift naar comfort",
+      "type": "Verandering",
+      "status": "verwacht",
+      "domains": ["medisch", "welzijn"],
+      "description": "Indicatief. Behandelingen die niet meer bijdragen aan comfort worden afgebouwd. Muziek, vaste gezichten en rust staan centraal.",
+      "involved": ["Specialist ouderengeneeskunde", "verpleegkundige", "dochters"],
+      "changes": [
+        {
+          "from": "Zorg gericht op functioneren",
+          "to": "Zorg gericht op comfort",
+          "domain": "medisch"
+        }
+      ],
+      "decisions": [],
+      "family": {
+        "description": "Dit is een verwachting. Behandelingen die niet meer bijdragen aan comfort worden afgebouwd. Muziek, vaste gezichten en rust staan centraal.",
+        "involved": ["Arts van het verpleeghuis", "verpleegkundige", "dochters"]
+      }
+    },
+    {
+      "id": "e22",
+      "date": "2027-11",
+      "title": "Einde van het verblijf",
+      "type": "Einde",
+      "status": "verwacht",
+      "domains": ["welzijn", "familie"],
+      "description": "Indicatief. Het verblijf in De Linde eindigt. Het team zorgt voor afscheid in een vertrouwde omgeving, met aandacht voor wat mevrouw dierbaar was.",
+      "involved": ["Verpleegkundige", "specialist ouderengeneeskunde", "dochters"],
+      "changes": [],
+      "decisions": [],
+      "family": {
+        "description": "Dit is een verwachting. Het verblijf in De Linde eindigt. Het team zorgt voor afscheid in een vertrouwde omgeving, met aandacht voor wat mevrouw dierbaar was.",
+        "involved": ["Verpleegkundige", "arts van het verpleeghuis", "dochters"]
+      }
+    },
+    {
+      "id": "e23",
+      "date": "2027-12",
+      "title": "Nazorg voor de dochters",
+      "type": "Gesprek",
+      "status": "verwacht",
+      "domains": ["familie", "levensverhaal"],
+      "description": "Indicatief. Een nagesprek met de dochters. Het levensverhaal kan aan hen worden meegegeven als herinnering.",
+      "involved": ["Maatschappelijk werker", "dochters"],
+      "changes": [],
+      "decisions": [],
+      "family": {
+        "description": "Dit is een verwachting. Een nagesprek met de dochters. Het levensverhaal kan aan hen worden meegegeven als herinnering."
+      }
+    },
+    {
+      "id": "e24",
+      "date": "2026-10-16",
+      "title": "Pijnscore een week bijgehouden",
+      "type": "Evaluatie",
+      "status": "gebeurd",
+      "domains": ["pijn-mobiliteit"],
+      "description": "De pijnscore bij het opstaan is een week lang bijgehouden: 's ochtends gemiddeld 6 van 10, 's middags 2. De fysiotherapeut ziet stijfheid in de rechterheup.",
+      "involved": ["Verpleegkundige", "fysiotherapeut"],
+      "changes": [
+        {
+          "from": "Pijn bij het opstaan, nog niet in kaart",
+          "to": "Pijnscore 's ochtends gemiddeld 6 van 10",
+          "domain": "pijn-mobiliteit"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "id": "e25",
+      "date": "2026-10-20",
+      "title": "Eerste keer naar de handwerkgroep",
+      "type": "Verandering",
+      "status": "gebeurd",
+      "domains": ["welzijn", "levensverhaal"],
+      "description": "Mevrouw breit een uur mee en vertelt de groep over het atelier waar ze vroeger werkte.",
+      "involved": ["Activiteitenbegeleider"],
+      "changes": [
+        {
+          "from": "Wil graag iets met haar handen doen",
+          "to": "Breit wekelijks mee in de handwerkgroep",
+          "domain": "welzijn"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "id": "e26",
+      "date": "2026-10-21",
+      "title": "Nachtrapportage: onrust neemt af",
+      "type": "Evaluatie",
+      "status": "gebeurd",
+      "domains": ["gedrag"],
+      "description": "In de week na de start van het avondritueel was mevrouw 2 van de 7 nachten onrustig; daarvoor bijna elke nacht. Een kamer aan de tuinzijde is nog niet vrij.",
+      "involved": ["Verpleegkundige", "nachtdienst"],
+      "changes": [
+        {
+          "from": "Loopt 's nachts rond en zoekt haar man",
+          "to": "2 van de 7 nachten onrustig",
+          "domain": "gedrag"
+        }
+      ],
+      "decisions": [],
+      "family": {
+        "title": "Verslag van de nachtdienst: minder onrustig"
+      }
+    }
+  ],
+  "carePlan": {
+    "updatedOn": "2026-10-15",
+    "items": [
+      {
+        "id": "zp1",
+        "domain": "gedrag",
+        "problem": "Nachtelijke onrust en desoriëntatie",
+        "cause": "Verhuizing naar een kamer aan de gangzijde met meer licht en geluid 's avonds; voortschrijdende dementie; mist haar man.",
+        "signs": [
+          "Loopt tussen één en vier uur 's nachts rond",
+          "Zoekt naar haar man",
+          "Onzeker aan het eind van de middag"
+        ],
+        "goal": "Mevrouw slaapt binnen vier weken minstens 5 van de 7 nachten door en is 's avonds rustig.",
+        "interventions": [
+          {
+            "description": "Vast avondritueel met rustige koorliederen",
+            "by": "Verzorgenden",
+            "frequency": "dagelijks om 20.00 uur"
+          },
+          {
+            "description": "Kamer terug naar de tuinzijde zodra er plek is",
+            "by": "S. Yilmaz"
+          },
+          {
+            "description": "Geen extra medicatie; eerst omgeving en ritme",
+            "by": "Dr. M. Bakker",
+            "family": {
+              "description": "Geen extra medicijnen; eerst rust en een vast ritme"
+            }
+          }
+        ],
+        "evaluation": {
+          "date": "2026-10-23",
+          "criteria": "Aantal onrustige nachten per week volgens de nachtrapportage.",
+          "family": {
+            "criteria": "Hoe vaak ze per week 's nachts onrustig is, volgens het verslag van de nachtdienst."
+          }
+        },
+        "status": "bijgesteld",
+        "owner": "S. Yilmaz",
+        "origin": {
+          "eventId": "e17",
+          "kind": "aangepast",
+          "note": "Avondritueel met muziek toegevoegd; besloten geen medicatie te starten.",
+          "family": {
+            "note": "Avondritueel met muziek toegevoegd; afgesproken geen medicijnen te starten."
+          }
+        },
+        "family": {
+          "problem": "Onrustig in de nacht en in de war",
+          "cause": "Ze heeft een kamer aan de gangkant gekregen, waar 's avonds meer licht en geluid is. Daarnaast neemt de dementie toe en mist ze haar man."
+        }
+      },
+      {
+        "id": "zp2",
+        "domain": "voeding",
+        "problem": "Ongewenst gewichtsverlies",
+        "cause": "Het brood smaakt niet zoals thuis; minder eetlust 's middags.",
+        "signs": ["3 kg afgevallen in zes weken", "Laat 's middags veel eten staan"],
+        "goal": "Gewicht blijft de komende vier weken minstens 58 kg en mevrouw eet driekwart van de lunch.",
+        "interventions": [
+          {
+            "description": "Vers brood en haar favoriete zoete broodjes bij de lunch",
+            "by": "Keuken en verzorgenden",
+            "frequency": "dagelijks"
+          },
+          {
+            "description": "Verrijkte tussendoortjes volgens het voedingsadvies",
+            "by": "Verzorgenden",
+            "frequency": "2 keer per dag",
+            "family": {
+              "description": "Extra voedzame tussendoortjes, zoals de diëtist adviseert"
+            }
+          },
+          {
+            "description": "Wegen en vastleggen",
+            "by": "S. Yilmaz",
+            "frequency": "wekelijks op vrijdag"
+          }
+        ],
+        "evaluation": {
+          "date": "2026-10-23",
+          "criteria": "Gewicht per week en het deel van de lunch dat ze eet."
+        },
+        "status": "actief",
+        "owner": "P. Hendriks",
+        "origin": {
+          "eventId": "e17",
+          "kind": "nieuw",
+          "note": "Wekelijks wegen en voedingsadvies afgesproken."
+        }
+      },
+      {
+        "id": "zp3",
+        "domain": "pijn-mobiliteit",
+        "problem": "Pijn in de heup bij het opstaan",
+        "cause": "Nog onbekend; mogelijk artrose van de rechterheup.",
+        "signs": ["Trekt een grimas bij het opstaan uit de stoel", "Pijn vooral 's ochtends"],
+        "goal": "De pijn is in kaart gebracht en de pijnscore bij het opstaan is binnen zes weken 3 of lager.",
+        "interventions": [
+          {
+            "description": "Pijnscore bijhouden bij het opstaan",
+            "by": "Verzorgenden",
+            "frequency": "een week lang, 3 keer per dag"
+          },
+          {
+            "description": "Mobilisatie en transfers beoordelen",
+            "by": "R. Smit",
+            "family": {
+              "description": "Bekijken hoe ze het beste kan opstaan, lopen en zich verplaatsen"
+            }
+          }
+        ],
+        "evaluation": {
+          "date": "2026-10-23",
+          "criteria": "Pijnscore (0–10) bij het opstaan, ochtend en middag."
+        },
+        "status": "actief",
+        "owner": "Dr. M. Bakker",
+        "origin": {
+          "eventId": "e17",
+          "kind": "nieuw",
+          "note": "Eerst in kaart brengen voordat er een besluit valt."
+        },
+        "family": {
+          "cause": "Nog onbekend; mogelijk slijtage van de rechterheup."
+        }
+      },
+      {
+        "id": "zp4",
+        "domain": "welzijn",
+        "problem": "Behoefte aan zinvolle dagbesteding",
+        "cause": "Mist het werk met haar handen; naaien en breien deed ze vroeger veel.",
+        "signs": ["Geeft aan dat ze graag iets met haar handen wil doen"],
+        "goal": "Mevrouw neemt wekelijks deel aan de handwerkgroep en zegt dat ze het fijn vindt.",
+        "interventions": [
+          {
+            "description": "Aanmelden voor de wekelijkse handwerkgroep",
+            "by": "F. Kuipers"
+          },
+          {
+            "description": "De eerste drie keer begeleiden naar de groep",
+            "by": "Activiteitenbegeleider",
+            "frequency": "wekelijks"
+          }
+        ],
+        "evaluation": {
+          "date": "2026-11-20",
+          "criteria": "Deelname per week en wat mevrouw er zelf over zegt."
+        },
+        "status": "actief",
+        "owner": "F. Kuipers",
+        "origin": {
+          "eventId": "e17",
+          "kind": "nieuw"
+        }
+      },
+      {
+        "id": "zp5",
+        "domain": "adl",
+        "problem": "Hulp nodig bij wassen en aankleden",
+        "cause": "Afnemende cognitie en mobiliteit.",
+        "signs": ["Douchen en aankleden lukken sinds juni 2025 niet meer zelfstandig"],
+        "goal": "Mevrouw doet zelf wat ze nog kan (gezicht wassen, kleding kiezen); de verzorging neemt de rest over.",
+        "interventions": [
+          {
+            "description": "Ochtendzorg in een vaste volgorde",
+            "by": "Verzorgenden",
+            "frequency": "dagelijks"
+          },
+          {
+            "description": "Kleding klaarleggen met een keuze uit twee",
+            "by": "Verzorgenden",
+            "frequency": "dagelijks"
+          }
+        ],
+        "evaluation": {
+          "date": "2026-12-15",
+          "criteria": "Wat mevrouw zelf doet tijdens de ochtendzorg (Katz-ADL).",
+          "family": {
+            "criteria": "Wat mevrouw zelf doet tijdens het wassen en aankleden."
+          }
+        },
+        "status": "actief",
+        "owner": "S. Yilmaz",
+        "family": {
+          "cause": "Het denken en bewegen gaan minder goed."
+        }
+      },
+      {
+        "id": "zp6",
+        "domain": "gedrag",
+        "problem": "Onzekerheid na de verhuizing naar De Linde",
+        "cause": "Nieuwe omgeving en onbekende gezichten.",
+        "signs": ["Vraagt aan het eind van de middag naar huis", "Zoekend op de afdeling"],
+        "goal": "Mevrouw herkent binnen drie maanden de vaste verzorgenden en vertrouwt het dagritme.",
+        "interventions": [
+          {
+            "description": "Een vaste verzorgende per dienst",
+            "by": "Teamleider"
+          },
+          {
+            "description": "Eigen spulletjes en foto’s op de kamer",
+            "by": "Dochters"
+          }
+        ],
+        "evaluation": {
+          "date": "2023-10",
+          "criteria": "Signalen van zoeken en vragen naar huis.",
+          "result": "Behaald: mevrouw herkent vaste gezichten, slaapt door en komt zelf naar de koffieochtend."
+        },
+        "status": "behaald",
+        "owner": "L. de Wit",
+        "origin": {
+          "eventId": "e07",
+          "kind": "nieuw"
+        }
+      }
+    ]
+  }
+}

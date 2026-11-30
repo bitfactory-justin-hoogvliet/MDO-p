@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mdo-demo",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["-S", "localhost:8000", "-t", "public"],
+      "port": 8000
+    },
+    {
+      "name": "journey-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "journey", "run", "dev"],
+      "port": 8001
+    }
+  ]
+}

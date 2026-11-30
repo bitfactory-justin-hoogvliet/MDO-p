@@ -1,0 +1,33 @@
+# ------------------------------------------------------------
+#  .gitignore voor de hele MDO-applicatie
+# ------------------------------------------------------------
+
+# Omgevingsvariabelen en geheimen: nooit committen.
+# Alleen .env.example (zonder echte waarden) hoort in git.
+.env
+.env.*
+!.env.example
+
+# Node / Vite (journey/)
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Lokale data die niet in git hoort (bijv. echte exports of testdumps)
+/data/local/
+
+# Besturingssysteem en editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Persoonlijke Claude Code-instellingen (launch.json is gedeeld en blijft wel in git)
+.claude/settings.local.json
