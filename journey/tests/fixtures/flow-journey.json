@@ -1,0 +1,200 @@
+{
+  "client": {
+    "name": "Dhr. J. Pietersen",
+    "birthDate": "1942-04-17",
+    "recordNumber": "DEMO-48213",
+    "ward": "Psychogeriatrie, afdeling De Esch",
+    "diagnoses": ["Ziekte van Alzheimer", "Diabetes mellitus type 2"],
+    "family": null
+  },
+  "admissionDate": "2026-08-25",
+  "referenceDate": "2026-12-03",
+  "lifeStory": [
+    {
+      "text": "Werkte veertig jaar als timmerman in Deventer.",
+      "category": "Werk",
+      "eventId": "r1"
+    },
+    {
+      "text": "Is getrouwd met Riek; zij bezoekt hem dagelijks.",
+      "category": "Familie",
+      "eventId": "r2"
+    },
+    { "text": "Luistert graag naar de radio, vooral naar sport.", "category": "Interesses" }
+  ],
+  "phases": [
+    {
+      "id": "f1",
+      "title": "Demo: Wennen op de afdeling",
+      "from": "2026-08-25",
+      "to": "2026-09-20",
+      "careLevel": 2,
+      "careNeed": "Demo: begeleiding bij het dagritme.",
+      "summary": "Demo: de eerste weken na de opname."
+    },
+    {
+      "id": "f2",
+      "title": "Demo: Meer onrust",
+      "from": "2026-09-21",
+      "to": "2026-10-20",
+      "careLevel": 3,
+      "careNeed": "Demo: extra toezicht in de avond.",
+      "summary": "Demo: periode met meer onrust."
+    },
+    {
+      "id": "f3",
+      "title": "Demo: Stabiel",
+      "from": "2026-10-21",
+      "to": "2026-12-03",
+      "careLevel": 3,
+      "careNeed": "Demo: vaste structuur, toezicht bij maaltijden.",
+      "summary": "Demo: rustiger met vaste structuur."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "gewicht",
+      "name": "Gewicht",
+      "unit": "kg",
+      "explanation": "Demo: wekelijks gewogen.",
+      "values": [
+        { "date": "2026-08-25", "value": 74.2 },
+        { "date": "2026-10-14", "value": 72.8 },
+        { "date": "2026-12-03", "value": 73.1 }
+      ]
+    },
+    {
+      "id": "mmse",
+      "name": "MMSE",
+      "unit": "punten",
+      "explanation": "Demo: cognitieve screening.",
+      "values": [
+        { "date": "2026-08-25", "value": 19 },
+        { "date": "2026-12-03", "value": 18 }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "r1",
+      "date": "2026-09-02",
+      "title": "Dhr. is goed gewend op de afdeling.",
+      "type": "MDO",
+      "status": "gebeurd",
+      "domains": ["welzijn"],
+      "description": "Dhr. is goed gewend op de afdeling. Hij eet zelfstandig en zoekt contact met medebewoners.",
+      "involved": ["EVV'er", "Arts"],
+      "changes": [],
+      "decisions": ["Dagritme vastleggen in het zorgdossier."],
+      "mdo": {
+        "participants": [
+          { "name": "L. de Wit", "role": "EVV'er" },
+          { "name": "Dr. K. Smit", "role": "Specialist ouderengeneeskunde" }
+        ],
+        "topics": [
+          {
+            "title": "Dagritme",
+            "decision": "Vast dagritme aanhouden.",
+            "actions": [
+              { "description": "Dagritme vastleggen", "owner": "L. de Wit", "status": "afgerond" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2",
+      "date": "2026-09-23",
+      "title": "In de avond is dhr. onrustig en zoekt hij zijn vrouw.",
+      "type": "MDO",
+      "status": "gebeurd",
+      "domains": ["gedrag", "familie"],
+      "description": "In de avond is dhr. onrustig en zoekt hij zijn vrouw. Bellen met mevrouw helpt.",
+      "involved": ["EVV'er", "Psycholoog", "Familie"],
+      "changes": [
+        { "from": "Rustig in de avond", "to": "Onrustig in de avond", "domain": "gedrag" }
+      ],
+      "decisions": ["Avondbelmoment met echtgenote inplannen."],
+      "mdo": {
+        "participants": ["P. Jansen", "Dr. K. Smit", "Riek Pietersen"],
+        "topics": [
+          {
+            "title": "Avondonrust",
+            "problem": "Onrust na 19.00 uur.",
+            "actions": ["Avondbelmoment inplannen", "Onrust bijhouden in rapportage"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "r3",
+      "date": "2026-10-14",
+      "title": "Dhr. eet minder en is afgevallen.",
+      "type": "MDO",
+      "status": "gebeurd",
+      "domains": ["voeding"],
+      "description": "Dhr. eet minder en is afgevallen. Diëtist wordt ingeschakeld.",
+      "involved": ["Diëtist", "EVV'er"],
+      "changes": [{ "from": "Stabiel gewicht", "to": "Gewichtsverlies", "domain": "voeding" }],
+      "decisions": ["Diëtist inschakelen.", "Wekelijks wegen."],
+      "mdo": {
+        "participants": [
+          { "name": "A. Bos", "role": "Diëtist" },
+          { "name": "L. de Wit", "role": "EVV'er" }
+        ],
+        "topics": [
+          {
+            "title": "Voeding",
+            "problem": "Gewichtsverlies van 1,4 kg.",
+            "decision": "Verrijkte maaltijden aanbieden.",
+            "actions": [
+              {
+                "description": "Diëtist inschakelen",
+                "owner": "A. Bos",
+                "deadline": "2026-10-21",
+                "status": "open"
+              },
+              { "description": "Wekelijks wegen", "owner": "L. de Wit" }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "carePlan": { "updatedOn": "2026-10-18", "items": [] },
+  "keyPoints": [
+    "Dhr. is goed gewend en zoekt contact met medebewoners.",
+    "Avondonrust neemt af na belmoment met echtgenote."
+  ],
+  "attentionPoints": [
+    { "date": "2026-09-23", "text": "Avondbelmoment met echtgenote inplannen." },
+    { "date": "2026-10-14", "text": "Diëtist inschakelen." },
+    { "date": "2026-10-14", "text": "Wekelijks wegen." }
+  ],
+  "abbreviations": [
+    { "abbreviation": "EVV", "meaning": "Eerst verantwoordelijk verzorgende" },
+    { "abbreviation": "MMSE", "meaning": "Mini-Mental State Examination" },
+    { "abbreviation": "ADL", "meaning": "Algemene dagelijkse levensverrichtingen" }
+  ],
+  "meta": {
+    "status": "concept",
+    "disclaimer": "Samengesteld door AI uit de rapportages. Controleer dit altijd in het dossier.",
+    "notAvailable": ["Zorgplandoelen", "Teksten voor familie"],
+    "warnings": ["Er is geen afkortingenlijst gekoppeld voor rapportages van vóór september."],
+    "demoData": true,
+    "demoFields": [
+      "client.birthDate",
+      "client.recordNumber",
+      "client.ward",
+      "client.diagnoses",
+      "admissionDate",
+      "phases",
+      "measurements",
+      "events[].domains",
+      "events[].involved",
+      "events[].changes",
+      "events[].mdo.participants",
+      "carePlan.updatedOn"
+    ]
+  }
+}

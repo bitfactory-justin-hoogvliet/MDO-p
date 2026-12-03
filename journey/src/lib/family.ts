@@ -17,6 +17,8 @@ function withFamily<T extends { family?: object }>(item: T): T {
 export function toFamilyView(journey: JourneyResponse): JourneyResponse {
   return {
     ...journey,
+    // Abbreviations are for professionals; the family view uses plain language instead.
+    abbreviations: [],
     client: withFamily(journey.client),
     phases: journey.phases.map(withFamily),
     measurements: journey.measurements.map(withFamily),

@@ -47,25 +47,70 @@ npm run dev
 Open <http://localhost:8001>. Stoppen kan met `Ctrl+C`. De MDO-assistent in de hoofdmap draait op
 poort 8000 en kan er tegelijk naast.
 
-## Data: mock of echte API
+## Data: AI-flow of demodata
 
-De app haalt de journey één keer op bij het starten en bewaart die globaal (Pinia). Wisselen van
-variant of weergave haalt niets opnieuw op.
+Bij het openen van de app wordt niets opgehaald en niets getoond: er staat alleen de knop
+**Patiëntdata ophalen**. Pas na die klik haalt de app de journey één keer op en bewaart die globaal
+(Pinia). Wisselen van variant of weergave haalt niets opnieuw op.
 
-- **Zonder instelling** wordt de mock gebruikt: `public/mock/journey.json` (Mevr. De Vries).
-- **Echte API:** zet de URL in `.env` in de hoofdmap van de repository (één `.env` voor de hele
-  applicatie; kopieer `.env.example` als `.env` nog niet bestaat). Herstart daarna `npm run dev`.
+- **Patiëntdata ophalen** stuurt een POST met `output_type`, `input_type`, `input_value` en een
+  nieuwe `session_id` naar `/api/flow` (`src/api/flow.ts`). De Vite-server stuurt dat door naar
+  `AI_FLOW_URL` en zet daar pas de header `x-api-key` (uit `AI_FLOW_API_KEY`) bij, zodat de key nooit
+  in de browser terechtkomt. Vul beide in `.env` in de hoofdmap van de repository in (één `.env` voor
+  de hele applicatie; kopieer `.env.example` als `.env` nog niet bestaat) en herstart `npm run dev`.
 
   ```bash
-  VITE_JOURNEY_URL=https://api.example.nl/journey
+  AI_FLOW_URL=https://<host>/api/v1/run/<flow-id>
+  AI_FLOW_API_KEY=...
   ```
 
-  De API moet een GET-request met `Accept: application/json` beantwoorden. Staat de API op een ander
-  domein, dan moet die CORS toestaan voor de origin van deze app.
+  Dit werkt met `npm run dev` en `npm run preview`. Voor een echte productieomgeving is een eigen
+  backend nodig die hetzelfde doet.
 
-Elke response wordt gecontroleerd tegen het contract (`src/api/validate.ts`). Klopt er iets niet, dan
-toont de app een foutmelding in gewoon Nederlands met de gevonden problemen en een knop
-**Opnieuw proberen**.
+  **Het antwoord van de flow** gaat door `src/api/normalize.ts` voordat het contract wordt
+  gecontroleerd:
+
+  - De journey mag direct in het antwoord staan, als JSON-tekst (ook in een ```` ```json ````-blok), of
+    ergens in een envelop zoals die van Langflow (`outputs[0].outputs[0].results.message.text`).
+  - Wat de flow leeg laat, wordt aangevuld (en gemarkeerd, zie hieronder): ontbrekende
+    cliëntvelden worden `""` of `[]`, `carePlan.items` en lijsten in `events[]` en
+    `events[].mdo` worden `[]`, acties zonder status worden `open`, `family: null` wordt weggelaten
+    (dan gelden de gewone teksten) en items in het levensverhaal zonder `id` krijgen er een.
+  - Nieuwe velden: `keyPoints` en `attentionPoints` (teksten of `{ text, date }`), `abbreviations`
+    (`{ abbreviation, meaning }`, een lijst `"AFK: betekenis"` of een object `AFK → betekenis`),
+    `lifeStory[].category` en `meta` (`status`, `disclaimer`, `notAvailable`, `warnings`, `demoData`,
+    `demoFields`).
+
+  Wat je ervan ziet: de `disclaimer` vervangt de AI-melding bovenaan, `demoFields` staan in de
+  demo-balk, `status`, `warnings` en `notAvailable` staan in de header, en kernpunten,
+  aandachtspunten en afkortingen staan in het blok **Uit de rapportages** onder de MDO-voorbereiding.
+  Een voorbeeld van een volledig flow-antwoord staat in `tests/fixtures/flow-journey.json`.
+- **Demo:** open <http://localhost:8001/demo-data>. Die pagina toont meteen de lokale demodata uit
+  `public/mock/journey.json` (Mevr. De Vries), zonder knop en zonder API. Zo kan er altijd een demo
+  worden gestart. De demodata hebben dezelfde structuur als het antwoord van de flow, gaan door
+  dezelfde verwerking (`parseJourney()` in `src/api/journey.ts`) en hebben álle velden gevuld.
+
+### Gevuld, niet gevuld of niet opgehaald
+
+Per veld houdt de app bij hoe het binnenkwam (`src/lib/availability.ts`), gemeten op het ruwe
+antwoord, vóór er iets wordt aangevuld:
+
+- **Gevuld:** het veld had een waarde.
+- **Niet gevuld:** het veld zat in het antwoord, maar was leeg (`[]`, `""`, `null`, `{}`).
+- **Niet opgehaald:** het veld zat niet in het antwoord. Wat de bron zelf in `meta.notAvailable`
+  noemt, telt ook als niet opgehaald.
+
+Bovenaan de pagina staat een overzicht van alles wat niet gevuld of niet opgehaald is, plus de
+`meta.warnings`. Op de plek waar de data had moeten staan (zorgplan, levensverhaal, kernpunten,
+cliëntgegevens, MDO-verslag, afspraken bij een MDO, enzovoort) staat een label "niet gevuld" of
+"niet opgehaald". In de familieweergave staat een melding als er geen familieteksten zijn.
+Veranderingen per gebeurtenis worden niet gemarkeerd: geen verandering is normaal.
+
+De demodata geven geen enkele melding; `tests/availability.test.ts` bewaakt dat.
+
+Elke response wordt gecontroleerd tegen het contract (`src/api/validate.ts`). Klopt er iets niet, of
+lukt het ophalen niet (geen verbinding, HTTP-fout, geen geldige JSON), dan toont de app een
+foutmelding in gewoon Nederlands met de gevonden problemen en een knop **Opnieuw proberen**.
 
 ## Het API-contract
 

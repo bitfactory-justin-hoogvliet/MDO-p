@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import { computed } from 'vue'
 import type { Mdo } from '@/api/types'
 import LifeStoryProposal from '@/components/shared/LifeStoryProposal.vue'
@@ -11,7 +13,14 @@ const props = withDefaults(defineProps<{ mdo: Mdo; open?: boolean }>(), { open: 
 const settings = useSettingsStore()
 
 const actionCount = computed(() => props.mdo.topics.reduce((n, t) => n + t.actions.length, 0))
-const roles = computed(() => props.mdo.participants.map((p) => p.role.toLowerCase()).join(', '))
+const roles = computed(() =>
+  props.mdo.participants
+    .map((p) => p.role.toLowerCase())
+    .filter(Boolean)
+    .join(', '),
+)
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
@@ -19,19 +28,31 @@ const roles = computed(() => props.mdo.participants.map((p) => p.role.toLowerCas
     <summary>
       <span class="title">{{ settings.wording.mdoReport }}</span>
       <span class="counts">
-        {{ mdo.topics.length }} onderwerpen · {{ actionCount }} acties ·
-        {{ mdo.lifeStoryProposals.length }} voorstellen levensverhaal
+        {{ mdo.topics.length }} onderwerpen · {{ actionCount }} acties
+        <template v-if="mdo.lifeStoryProposals.length">
+          · {{ mdo.lifeStoryProposals.length }} voorstellen levensverhaal
+        </template>
       </span>
     </summary>
 
     <div class="body">
-      <p v-if="settings.isFamily" class="participants">Aanwezig: {{ roles }}.</p>
+      <MissingData
+        v-if="!mdo.participants.length"
+        :status="journeyStore.valueStatus('events[].mdo.participants', mdo.participants)"
+        label="Deelnemers"
+      />
+      <p v-else-if="settings.isFamily && roles" class="participants">Aanwezig: {{ roles }}.</p>
       <ul v-else class="participants list">
         <li v-for="p in mdo.participants" :key="p.name">
-          <strong>{{ p.name }}</strong> · {{ p.role }}
+          <strong>{{ p.name }}</strong><template v-if="p.role"> · {{ p.role }}</template>
         </li>
       </ul>
 
+      <MissingData
+        v-if="!mdo.topics.length"
+        :status="journeyStore.valueStatus('events[].mdo.topics', mdo.topics)"
+        label="Onderwerpen"
+      />
       <section v-for="topic in mdo.topics" :key="topic.title" class="topic">
         <header>
           <h4>{{ topic.title }}</h4>
@@ -39,7 +60,7 @@ const roles = computed(() => props.mdo.participants.map((p) => p.role.toLowerCas
             Transcript {{ topic.transcriptRange }}
           </span>
         </header>
-        <p class="problem">{{ topic.problem }}</p>
+        <p v-if="topic.problem" class="problem">{{ topic.problem }}</p>
 
         <ul v-if="!settings.isFamily && topic.contributions.length" class="contributions">
           <li v-for="c in topic.contributions" :key="c.speaker + c.text">
@@ -49,7 +70,12 @@ const roles = computed(() => props.mdo.participants.map((p) => p.role.toLowerCas
 
         <p v-if="topic.decision" class="decision"><strong>Besluit:</strong> {{ topic.decision }}</p>
 
-        <ul v-if="topic.actions.length" class="actions">
+        <MissingData
+          v-if="!topic.actions.length"
+          :status="journeyStore.valueStatus('events[].mdo.topics[].actions', topic.actions)"
+          label="Acties"
+        />
+        <ul v-else class="actions">
           <li v-for="a in topic.actions" :key="a.description" :class="a.status">
             <span class="action-text">
               <span v-if="a.status === 'afgerond'" class="check" aria-hidden="true">✓</span>
@@ -75,7 +101,14 @@ const roles = computed(() => props.mdo.participants.map((p) => p.role.toLowerCas
         </div>
       </section>
 
-      <section v-if="mdo.lifeStoryProposals.length" class="proposals">
+      <MissingData
+        v-if="!mdo.lifeStoryProposals.length"
+        :status="
+          journeyStore.valueStatus('events[].mdo.lifeStoryProposals', mdo.lifeStoryProposals)
+        "
+        label="Voorstellen levensverhaal"
+      />
+      <section v-else class="proposals">
         <h4>Voorstellen voor het levensverhaal</h4>
         <p class="note">Nog niet verwerkt in het levensverhaal; ter bespreking met de familie.</p>
         <LifeStoryProposal

@@ -1,16 +1,29 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import type { JourneyEvent, LifeStoryEntry } from '@/api/types'
 import ChangeArrow from '@/components/shared/ChangeArrow.vue'
 import DomainTag from '@/components/shared/DomainTag.vue'
 import MdoDetails from '@/components/shared/MdoDetails.vue'
 
 /** The body of an event (everything below its title), for panels and dialogs. */
-defineProps<{ event: JourneyEvent; lifeStory: LifeStoryEntry[] }>()
+const props = defineProps<{ event: JourneyEvent; lifeStory: LifeStoryEntry[] }>()
+
+/** Decisions and a report are expected at an MDO; elsewhere their absence is normal. */
+const isMdo = computed(() => props.event.type === 'MDO')
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
   <div class="event-details">
-    <p class="description">{{ event.description }}</p>
+    <p v-if="event.description" class="description">{{ event.description }}</p>
+    <MissingData
+      v-else
+      :status="journeyStore.valueStatus('events[].description', event.description)"
+      label="Beschrijving"
+    />
 
     <section v-if="event.changes.length">
       <h3>Wat veranderde</h3>
@@ -22,6 +35,10 @@ defineProps<{ event: JourneyEvent; lifeStory: LifeStoryEntry[] }>()
       </ul>
     </section>
 
+    <section v-if="isMdo && !event.decisions.length">
+      <h3>Afgesproken</h3>
+      <MissingData :status="journeyStore.valueStatus('events[].decisions', event.decisions)" />
+    </section>
     <section v-if="event.decisions.length">
       <h3>Afgesproken</h3>
       <ul class="decisions">
@@ -35,17 +52,26 @@ defineProps<{ event: JourneyEvent; lifeStory: LifeStoryEntry[] }>()
     </section>
 
     <MdoDetails v-if="event.mdo" :mdo="event.mdo" open />
+    <section v-else-if="isMdo && event.status === 'gebeurd'">
+      <h3>MDO-verslag</h3>
+      <MissingData :status="journeyStore.valueStatus('events[].mdo', event.mdo)" />
+    </section>
 
     <section>
       <h3>Onderwerpen</h3>
       <div class="domains">
         <DomainTag v-for="domain in event.domains" :key="domain" :domain="domain" />
+        <MissingData
+          v-if="!event.domains.length"
+          :status="journeyStore.valueStatus('events[].domains', event.domains)"
+        />
       </div>
     </section>
 
-    <section v-if="event.involved.length">
+    <section>
       <h3>Betrokken</h3>
-      <p class="involved">{{ event.involved.join(', ') }}</p>
+      <p v-if="event.involved.length" class="involved">{{ event.involved.join(', ') }}</p>
+      <MissingData v-else :status="journeyStore.valueStatus('events[].involved', event.involved)" />
     </section>
   </div>
 </template>

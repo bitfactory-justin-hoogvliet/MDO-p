@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import { computed } from 'vue'
 import type { JourneyResponse } from '@/api/types'
 import PrepColumn from '@/components/prep/PrepColumn.vue'
@@ -10,6 +12,8 @@ const props = defineProps<{ journey: JourneyResponse }>()
 const emit = defineEmits<{ open: [] }>()
 
 const proposals = computed(() => latestMdoEvent(props.journey)?.mdo?.lifeStoryProposals ?? [])
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
@@ -19,7 +23,12 @@ const proposals = computed(() => latestMdoEvent(props.journey)?.mdo?.lifeStoryPr
     :action-label="proposals.length ? 'Voorstellen bespreken' : 'Levensverhaal'"
     @open="emit('open')"
   >
-    <ul class="story">
+    <MissingData
+      v-if="!journey.lifeStory.length"
+      :status="journeyStore.fieldStatus('lifeStory')"
+      label="Levensverhaal"
+    />
+    <ul v-else class="story">
       <li v-for="entry in journey.lifeStory" :key="entry.id">{{ entry.text }}</li>
     </ul>
 

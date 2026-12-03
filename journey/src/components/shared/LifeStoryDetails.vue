@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import { computed } from 'vue'
 import type { JourneyResponse } from '@/api/types'
 import LifeStoryProposal from '@/components/shared/LifeStoryProposal.vue'
@@ -12,14 +14,21 @@ const mdo = computed(() => latestMdoEvent(props.journey))
 const eventDate = computed(() => new Map(props.journey.events.map((e) => [e.id, e.date])))
 
 const settings = useSettingsStore()
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
   <div class="life-story-details">
     <section>
       <h3>Huidig levensverhaal</h3>
-      <ul class="story">
+      <MissingData
+        v-if="!journey.lifeStory.length"
+        :status="journeyStore.fieldStatus('lifeStory')"
+      />
+      <ul v-else class="story">
         <li v-for="entry in journey.lifeStory" :key="entry.id">
+          <span v-if="entry.category" class="category">{{ entry.category }}</span>
           <span class="text">{{ entry.text }}</span>
           <span v-if="entry.eventId && eventDate.get(entry.eventId)" class="added">
             toegevoegd {{ formatDate(eventDate.get(entry.eventId) ?? '') }}
@@ -72,6 +81,14 @@ h3 {
 .text {
   font-family: var(--font-serif);
   font-size: 1.0625rem;
+}
+
+.category {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
 }
 
 .added,

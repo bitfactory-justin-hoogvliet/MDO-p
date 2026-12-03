@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vReveal } from '@/lib/reveal'
 import type { JourneyResponse } from '@/api/types'
 import CarePlanList from '@/components/shared/CarePlanList.vue'
 import { useSettingsStore } from '@/stores/settings'
@@ -9,7 +10,7 @@ const settings = useSettingsStore()
 </script>
 
 <template>
-  <section id="zorgplan" class="book-care-plan">
+  <section id="zorgplan" v-reveal class="book-care-plan">
     <p class="eyebrow">Nu</p>
     <h2>Het zorgplan</h2>
     <p class="intro">

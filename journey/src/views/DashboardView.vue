@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import { computed } from 'vue'
 import type { JourneyResponse } from '@/api/types'
 import ActionsTile from '@/components/dashboard/ActionsTile.vue'
@@ -19,6 +21,8 @@ const settings = useSettingsStore()
 const detail = useDetailStore()
 
 const measurements = computed(() => visibleMeasurements(props.journey, settings.isFamily))
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
@@ -38,6 +42,11 @@ const measurements = computed(() => visibleMeasurements(props.journey, settings.
     />
 
     <div class="area-measurements">
+      <MissingData
+        v-if="!measurements.length"
+        :status="journeyStore.fieldStatus('measurements')"
+        label="Metingen"
+      />
       <MeasurementTile
         v-for="measurement in measurements"
         :key="measurement.id"

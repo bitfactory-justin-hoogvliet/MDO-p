@@ -1,24 +1,49 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
+import { ref, watch } from 'vue'
 import JourneyPage from '@/JourneyPage.vue'
 import LoadState from '@/components/shared/LoadState.vue'
-import { useJourneyStore } from '@/stores/journey'
+import LoadingScreen from '@/components/shared/LoadingScreen.vue'
+import { closeRevealGate, openRevealGate } from '@/lib/reveal'
+import { isDemoPath } from '@/lib/route'
+import { useJourneyStore, type JourneySource } from '@/stores/journey'
 
 const journeyStore = useJourneyStore()
 const { data, status, error, errorDetails } = storeToRefs(journeyStore)
 
-// The one and only API call; switching variant or audience never fetches again.
-void journeyStore.load()
+/**
+ * /demo-data shows the local demo data straight away. Everywhere else nothing is fetched
+ * and nothing is shown until the user presses "Patiëntdata ophalen".
+ */
+const source: JourneySource = isDemoPath(window.location.pathname) ? 'demo' : 'flow'
+if (source === 'demo') void journeyStore.load('demo')
+
+/**
+ * The loading screen stays until its exit is over, also after the data has arrived. The page
+ * mounts underneath it; its blocks fill in (lazy, see lib/reveal.ts) once the exit starts.
+ */
+const loaderVisible = ref(status.value === 'loading')
+watch(status, (s) => {
+  if (s !== 'loading') return
+  closeRevealGate()
+  loaderVisible.value = true
+})
 </script>
 
 <template>
   <JourneyPage v-if="status === 'ready' && data" :journey="data" />
   <LoadState
-    v-else
+    v-else-if="status === 'idle' || status === 'error'"
     :status="status"
     :error="error"
     :details="errorDetails"
-    @retry="journeyStore.load()"
+    @load="journeyStore.load(source)"
+  />
+  <LoadingScreen
+    v-if="loaderVisible"
+    :done="status !== 'loading'"
+    @leaving="openRevealGate"
+    @finished="loaderVisible = false"
   />
 </template>
 
@@ -109,5 +134,79 @@ button {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+/* ---------- Lazy loading of blocks (v-reveal, see lib/reveal.ts) ---------- */
+
+/* Until revealed, a block shows a shimmering skeleton and its content is hidden. */
+.reveal {
+  position: relative;
+  --skeleton: color-mix(in srgb, var(--color-border) 70%, transparent);
+}
+
+.reveal > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s ease var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 65%) 50%, transparent 70%) 0 0 / 220%
+      100%,
+    linear-gradient(var(--skeleton) 0 0) 16px 18px / 38% 10px no-repeat,
+    linear-gradient(var(--skeleton) 0 0) 16px 42px / 72% 10px no-repeat,
+    linear-gradient(var(--skeleton) 0 0) 16px 62px / 56% 10px no-repeat,
+    var(--color-surface);
+  animation: skeleton-shimmer 1.3s linear infinite;
+  transition: opacity 0.45s ease var(--reveal-delay, 0ms);
+}
+
+.reveal.is-revealed > * {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.is-revealed::after {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position:
+      120% 0,
+      16px 18px,
+      16px 42px,
+      16px 62px,
+      0 0;
+  }
+  to {
+    background-position:
+      -120% 0,
+      16px 18px,
+      16px 42px,
+      16px 62px,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal > *,
+  .reveal::after {
+    transition: none;
+    transform: none;
+  }
+
+  .reveal::after {
+    animation: none;
+  }
 }
 </style>

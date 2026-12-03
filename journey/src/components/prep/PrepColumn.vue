@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vReveal } from '@/lib/reveal'
 import { useId } from 'vue'
 
 defineProps<{
@@ -15,7 +16,7 @@ const headingId = useId()
 </script>
 
 <template>
-  <section class="prep-column" :aria-labelledby="headingId">
+  <section v-reveal class="prep-column" :aria-labelledby="headingId">
     <h3 :id="headingId">
       {{ title }}
       <span v-if="count" class="count">{{ count }}</span>

@@ -16,26 +16,31 @@
     {
       "id": "ls01",
       "text": "Geboren in 1941 in Zwolle.",
+      "category": "Herkomst",
       "eventId": "e05"
     },
     {
       "id": "ls02",
       "text": "Woonde tot 2023 zelfstandig in Zwolle.",
+      "category": "Wonen",
       "eventId": "e05"
     },
     {
       "id": "ls03",
       "text": "Werkte dertig jaar als naaister bij een confectieatelier.",
+      "category": "Werk",
       "eventId": "e06"
     },
     {
       "id": "ls04",
       "text": "Gehuwd met Henk, overleden in 2015; twee dochters.",
+      "category": "Familie",
       "eventId": "e06"
     },
     {
       "id": "ls05",
       "text": "Houdt van rustige, vaste routines.",
+      "category": "Gewoonten",
       "eventId": "e07"
     }
   ],
@@ -380,6 +385,79 @@
           "psycholoog",
           "maatschappelijk werker"
         ]
+      },
+      "mdo": {
+        "participants": [
+          {
+            "name": "Dr. M. Bakker",
+            "role": "Specialist ouderengeneeskunde",
+            "family": {
+              "role": "Arts van het verpleeghuis"
+            }
+          },
+          {
+            "name": "S. Yilmaz",
+            "role": "Verpleegkundige"
+          },
+          {
+            "name": "L. de Wit",
+            "role": "Psycholoog"
+          },
+          {
+            "name": "R. Visser",
+            "role": "Maatschappelijk werker"
+          }
+        ],
+        "topics": [
+          {
+            "title": "Wennen aan De Linde",
+            "problem": "Mevrouw is de eerste weken zoekend en vraagt aan het eind van de middag regelmatig naar huis.",
+            "contributions": [
+              {
+                "speaker": "Yilmaz",
+                "text": "Steeds wisselende gezichten maken haar onzeker; bij een bekende verzorgende is ze rustiger."
+              },
+              {
+                "speaker": "De Wit",
+                "text": "Eigen spulletjes en foto’s op de kamer kunnen helpen om zich thuis te voelen."
+              }
+            ],
+            "decision": "Een vaste verzorgende per dienst, eigen spulletjes en foto’s op de kamer en een dagritme dat lijkt op thuis.",
+            "actions": [
+              {
+                "description": "Vaste verzorgende per dienst inroosteren",
+                "owner": "S. Yilmaz",
+                "deadline": "2023-07-10",
+                "status": "afgerond",
+                "completedOn": "2023-07-08"
+              },
+              {
+                "description": "Foto’s en eigen spulletjes op de kamer zetten, samen met de dochters",
+                "owner": "R. Visser",
+                "deadline": "2023-07-17",
+                "status": "afgerond",
+                "completedOn": "2023-07-15"
+              }
+            ],
+            "transcriptRange": "00:10-03:05",
+            "snomed": [
+              {
+                "code": "DEMO-1010",
+                "term": "Aanpassingsproblemen na opname"
+              }
+            ],
+            "family": {
+              "decision": "Mevrouw krijgt zoveel mogelijk dezelfde verzorgende, haar eigen spullen en foto’s op de kamer en een dagritme zoals thuis."
+            }
+          }
+        ],
+        "lifeStoryProposals": [
+          {
+            "kind": "nieuw",
+            "proposed": "Naaide vroeger haar eigen kleding en die van haar dochters.",
+            "source": "02:12"
+          }
+        ]
       }
     },
     {
@@ -568,7 +646,13 @@
           "domain": "levensverhaal"
         }
       ],
-      "decisions": [],
+      "decisions": [
+        "Geen extra medicatie; kamer terug naar de rustige kant zodra er plek is.",
+        "Vast avondritueel met rustige muziek invoeren.",
+        "Wekelijks wegen en extra voedzame tussendoortjes aanbieden.",
+        "Een week lang de pijnscore bijhouden bij het opstaan.",
+        "Mevrouw aanmelden voor de handwerkgroep."
+      ],
       "mdo": {
         "participants": [
           {
@@ -1193,5 +1277,99 @@
         }
       }
     ]
+  },
+  "keyPoints": [
+    {
+      "date": "2026-08",
+      "text": "Gewicht daalt geleidelijk; mevrouw eet minder brood bij het ontbijt."
+    },
+    {
+      "date": "2026-09-18",
+      "text": "Mevrouw loopt ’s nachts rond tussen één en vier uur en zoekt naar haar man."
+    },
+    {
+      "date": "2026-10-09",
+      "text": "Geen extra medicatie; het team zet in op rust, vaste routines en muziek."
+    },
+    {
+      "date": "2026-10-20",
+      "text": "Eerste keer naar de handwerkgroep; mevrouw was trots op haar werk."
+    },
+    {
+      "date": "2026-10-21",
+      "text": "De nachtelijke onrust neemt af sinds het avondritueel."
+    }
+  ],
+  "attentionPoints": [
+    {
+      "date": "2023-07-03",
+      "text": "Een vaste verzorgende per dienst en eigen spulletjes en foto's op de kamer."
+    },
+    {
+      "date": "2023-07-03",
+      "text": "Dagritme zoveel mogelijk gelijk houden aan thuis."
+    },
+    {
+      "date": "2026-10-09",
+      "text": "Geen extra medicatie; kamer terug naar de rustige kant zodra er plek is."
+    },
+    {
+      "date": "2026-10-09",
+      "text": "Vast avondritueel met rustige muziek invoeren."
+    },
+    {
+      "date": "2026-10-09",
+      "text": "Wekelijks wegen en extra voedzame tussendoortjes aanbieden."
+    },
+    {
+      "date": "2026-10-09",
+      "text": "Een week lang de pijnscore bijhouden bij het opstaan."
+    },
+    {
+      "date": "2026-10-09",
+      "text": "Mevrouw aanmelden voor de handwerkgroep."
+    }
+  ],
+  "abbreviations": [
+    {
+      "abbreviation": "ADL",
+      "meaning": "Algemene dagelijkse levensverrichtingen"
+    },
+    {
+      "abbreviation": "EVV",
+      "meaning": "Eerst verantwoordelijk verzorgende"
+    },
+    {
+      "abbreviation": "Katz-ADL",
+      "meaning": "Katz-index: hoeveel hulp iemand nodig heeft bij de ADL"
+    },
+    {
+      "abbreviation": "MDO",
+      "meaning": "Multidisciplinair overleg"
+    },
+    {
+      "abbreviation": "MMSE",
+      "meaning": "Mini-Mental State Examination"
+    },
+    {
+      "abbreviation": "SNOMED",
+      "meaning": "Internationale medische terminologie (SNOMED CT)"
+    },
+    {
+      "abbreviation": "SO",
+      "meaning": "Specialist ouderengeneeskunde"
+    },
+    {
+      "abbreviation": "STIP",
+      "meaning": "Specifiek probleem, Toetsbaar doel, Interventies, Programmeren van de evaluatie"
+    }
+  ],
+  "meta": {
+    "status": "demo",
+    "disclaimer": "Demo: alle gegevens zijn verzonnen. In het echt wordt deze informatie met behulp van AI samengesteld uit het dossier; controleer belangrijke zaken altijd bij het zorgteam.",
+    "notAvailable": [],
+    "warnings": [],
+    "demoData": true,
+    "demoFields": []
   }
 }

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { vReveal } from '@/lib/reveal'
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import { computed } from 'vue'
 import type { JourneyResponse } from '@/api/types'
 import { currentPhase, latestMdoEvent } from '@/lib/derive'
@@ -14,10 +17,12 @@ const currentNumber = computed(() =>
   current.value ? props.journey.phases.indexOf(current.value) + 1 : 0,
 )
 const mdo = computed(() => latestMdoEvent(props.journey))
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
-  <header class="cover">
+  <header v-reveal class="cover">
     <p class="eyebrow">Levensboek</p>
     <h1>{{ journey.client.name }}</h1>
     <p class="subtitle">
@@ -30,10 +35,19 @@ const mdo = computed(() => latestMdoEvent(props.journey))
 
     <section class="story" aria-labelledby="story-title">
       <h2 id="story-title">Levensverhaal in het kort</h2>
-      <ul>
+      <MissingData
+        v-if="!journey.lifeStory.length"
+        :status="journeyStore.fieldStatus('lifeStory')"
+        label="Levensverhaal"
+      />
+      <ul v-else>
         <li v-for="entry in journey.lifeStory" :key="entry.id">{{ entry.text }}</li>
       </ul>
-      <a v-if="mdo?.mdo" class="proposals-link" :href="`#gebeurtenis-${mdo.id}`">
+      <a
+        v-if="mdo?.mdo?.lifeStoryProposals.length"
+        class="proposals-link"
+        :href="`#gebeurtenis-${mdo.id}`"
+      >
         Het {{ settings.wording.mdo }} van {{ formatDate(mdo.date) }} stelt
         {{ mdo.mdo.lifeStoryProposals.length }} aanvullingen voor →
       </a>

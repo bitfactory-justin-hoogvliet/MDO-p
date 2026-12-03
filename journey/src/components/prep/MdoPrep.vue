@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import { computed, useId } from 'vue'
 import type { JourneyResponse } from '@/api/types'
 import PrepCarePlan from '@/components/prep/PrepCarePlan.vue'
@@ -22,6 +24,8 @@ const nextMdo = computed(() => nextMdoEvent(props.journey))
 const daysToNext = computed(() =>
   nextMdo.value ? daysBetween(props.journey.referenceDate, nextMdo.value.date) : undefined,
 )
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
@@ -42,7 +46,11 @@ const daysToNext = computed(() =>
           <template v-if="lastMdo"
             >Laatste {{ settings.wording.mdo }} {{ formatDate(lastMdo.date) }} ·
           </template>
-          zorgplan bijgewerkt {{ formatDate(journey.carePlan.updatedOn) }}
+          zorgplan bijgewerkt
+          <template v-if="journeyStore.fieldStatus('carePlan.updatedOn') === 'gevuld'">
+            {{ formatDate(journey.carePlan.updatedOn) }}
+          </template>
+          <MissingData v-else :status="journeyStore.fieldStatus('carePlan.updatedOn')" />
         </p>
       </div>
       <button

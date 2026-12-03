@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vReveal } from '@/lib/reveal'
 import { useId } from 'vue'
 
 withDefaults(defineProps<{ title: string; detailable?: boolean }>(), { detailable: true })
@@ -9,7 +10,7 @@ const headingId = useId()
 </script>
 
 <template>
-  <section class="dashboard-tile" :aria-labelledby="headingId">
+  <section v-reveal class="dashboard-tile" :aria-labelledby="headingId">
     <header>
       <h3 :id="headingId">{{ title }}</h3>
       <button

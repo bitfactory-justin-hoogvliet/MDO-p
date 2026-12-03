@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import type { JourneyResponse } from '@/api/types'
 import { age, formatDate, formatDuration } from '@/lib/format'
 import { useSettingsStore } from '@/stores/settings'
@@ -6,22 +8,26 @@ import { useSettingsStore } from '@/stores/settings'
 defineProps<{ journey: JourneyResponse }>()
 
 const settings = useSettingsStore()
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
   <dl class="client-details">
     <div>
       <dt>Geboren</dt>
-      <dd>
+      <dd v-if="journey.client.birthDate">
         {{ formatDate(journey.client.birthDate) }} ({{
           age(journey.client.birthDate, journey.referenceDate)
         }}
         jaar)
       </dd>
+      <dd v-else><MissingData :status="journeyStore.fieldStatus('client.birthDate')" /></dd>
     </div>
     <div>
       <dt>Woont op</dt>
-      <dd>{{ journey.client.ward }}</dd>
+      <dd v-if="journey.client.ward">{{ journey.client.ward }}</dd>
+      <dd v-else><MissingData :status="journeyStore.fieldStatus('client.ward')" /></dd>
     </div>
     <div>
       <dt>Opgenomen</dt>
@@ -33,11 +39,13 @@ const settings = useSettingsStore()
     <template v-if="!settings.isFamily">
       <div>
         <dt>Diagnoses</dt>
-        <dd>{{ journey.client.diagnoses.join(', ') }}</dd>
+        <dd v-if="journey.client.diagnoses.length">{{ journey.client.diagnoses.join(', ') }}</dd>
+        <dd v-else><MissingData :status="journeyStore.fieldStatus('client.diagnoses')" /></dd>
       </div>
       <div>
         <dt>Dossiernummer</dt>
-        <dd>{{ journey.client.recordNumber }}</dd>
+        <dd v-if="journey.client.recordNumber">{{ journey.client.recordNumber }}</dd>
+        <dd v-else><MissingData :status="journeyStore.fieldStatus('client.recordNumber')" /></dd>
       </div>
     </template>
     <div>
