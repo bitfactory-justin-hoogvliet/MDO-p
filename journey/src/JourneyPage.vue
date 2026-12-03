@@ -4,6 +4,7 @@ import type { JourneyResponse } from '@/api/types'
 import MdoPrep from '@/components/prep/MdoPrep.vue'
 import DetailHost from '@/components/shared/DetailHost.vue'
 import JourneyHeader from '@/components/shared/JourneyHeader.vue'
+import ReportNotes from '@/components/shared/ReportNotes.vue'
 import VariantSwitcher from '@/components/shared/VariantSwitcher.vue'
 import { toFamilyView } from '@/lib/family'
 import { useDetailStore } from '@/stores/detail'
@@ -43,6 +44,8 @@ const views: Record<Variant, Component> = {
     <main class="journey-main">
       <!-- Fixed at the top of every variant: what is needed to prepare the next MDO. -->
       <MdoPrep :journey="shown" />
+      <!-- Key points, attention points and abbreviations; marked when the source left them out. -->
+      <ReportNotes :journey="shown" />
       <component :is="views[settings.variant]" :journey="shown" />
     </main>
     <VariantSwitcher />

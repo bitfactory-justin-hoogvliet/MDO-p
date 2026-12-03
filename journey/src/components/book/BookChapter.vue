@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vReveal } from '@/lib/reveal'
 import { computed } from 'vue'
 import type { CarePlanItem, JourneyEvent, LifeStoryEntry, Phase } from '@/api/types'
 import BookEvent from '@/components/book/BookEvent.vue'
@@ -26,7 +27,7 @@ const nowAt = computed(() =>
 </script>
 
 <template>
-  <section :id="`hoofdstuk-${phase.id}`" class="chapter" :class="status">
+  <section :id="`hoofdstuk-${phase.id}`" v-reveal class="chapter" :class="status">
     <header class="chapter-header">
       <p class="eyebrow">
         Hoofdstuk {{ number }}

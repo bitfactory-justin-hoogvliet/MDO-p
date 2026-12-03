@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import { computed } from 'vue'
 import type { CarePlanItem, JourneyResponse } from '@/api/types'
 import DashboardTile from '@/components/dashboard/DashboardTile.vue'
@@ -18,6 +20,8 @@ const goals = computed(() =>
     daysLeft: daysBetween(props.journey.referenceDate, item.evaluation.date),
   })),
 )
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
@@ -38,6 +42,11 @@ const goals = computed(() =>
         </button>
       </li>
     </ul>
+    <MissingData
+      v-if="!journey.carePlan.items.length"
+      :status="journeyStore.fieldStatus('carePlan.items')"
+      label="Zorgplandoelen"
+    />
   </DashboardTile>
 </template>
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useJourneyStore } from '@/stores/journey'
+import MissingData from '@/components/shared/MissingData.vue'
 import { computed } from 'vue'
 import type { CarePlanItem, JourneyResponse } from '@/api/types'
 import PrepColumn from '@/components/prep/PrepColumn.vue'
@@ -20,6 +22,8 @@ const toEvaluate = computed(() => goalsToEvaluate(props.journey, props.until))
 const current = computed(() => currentGoals(props.journey))
 
 const settings = useSettingsStore()
+
+const journeyStore = useJourneyStore()
 </script>
 
 <template>
@@ -45,6 +49,11 @@ const settings = useSettingsStore()
         </button>
       </li>
     </ul>
+    <MissingData
+      v-else-if="!journey.carePlan.items.length"
+      :status="journeyStore.fieldStatus('carePlan.items')"
+      label="Zorgplandoelen"
+    />
     <p v-else class="meta">{{ settings.wording.noGoalsToEvaluate }}</p>
   </PrepColumn>
 </template>

@@ -1,5 +1,5 @@
 /**
- * API contract for GET <VITE_JOURNEY_URL>.
+ * API contract for a journey (from the AI flow, or the demo data in public/mock).
  * Keys are English, all values (including enum values) are Dutch.
  * Dates are ISO strings: "2021-03" = month precision, "2026-10-09" = day precision.
  */
@@ -64,6 +64,47 @@ export interface JourneyResponse {
   measurements: Measurement[]
   events: JourneyEvent[]
   carePlan: CarePlan
+  /** Kernpunten from the reports (optional). */
+  keyPoints?: TextPoint[]
+  /** Aandachtspunten from the reports (optional). */
+  attentionPoints?: TextPoint[]
+  /** Abbreviations used in the reports, when an abbreviation list is attached (optional). */
+  abbreviations?: Abbreviation[]
+  /** Where the data comes from and how reliable it is (optional). */
+  meta?: JourneyMeta
+  /**
+   * Not part of the API: set by the app (normalize.ts) from the raw answer, before gaps are
+   * filled. Per field path (see lib/availability.ts) whether it was filled, empty or not fetched.
+   */
+  availability?: Partial<Record<string, FieldStatus>>
+}
+
+/** "leeg": in the answer but empty. "niet-opgehaald": not in the answer at all. */
+export type FieldStatus = 'gevuld' | 'leeg' | 'niet-opgehaald'
+
+/** A short point from the reports, optionally with the date of the report it came from. */
+export interface TextPoint {
+  text: string
+  date?: string
+}
+
+export interface Abbreviation {
+  abbreviation: string
+  meaning: string
+}
+
+export interface JourneyMeta {
+  /** Processing status, as given by the source. */
+  status?: string
+  /** Shown instead of the default AI note in the header. */
+  disclaimer?: string
+  /** Parts of the journey the source could not provide. */
+  notAvailable: string[]
+  warnings: string[]
+  /** True when some fields are filled with random demo values. */
+  demoData: boolean
+  /** Paths of the fields with demo values, e.g. "client.birthDate" or "events[].domains". */
+  demoFields: string[]
 }
 
 export interface Client {
@@ -79,6 +120,8 @@ export interface Client {
 export interface LifeStoryEntry {
   id: string
   text: string
+  /** Category in the life story, e.g. "Jeugd" or "Werk" (optional). */
+  category?: string
   /** The event at which this sentence was added to the life story. */
   eventId?: string
 }

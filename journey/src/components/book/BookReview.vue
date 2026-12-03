@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vReveal } from '@/lib/reveal'
 import type { Measurement } from '@/api/types'
 import ChangeList from '@/components/shared/ChangeList.vue'
 import MeasurementChart from '@/components/shared/MeasurementChart.vue'
@@ -12,7 +13,7 @@ defineProps<{
 </script>
 
 <template>
-  <section id="terugblik" class="review">
+  <section id="terugblik" v-reveal class="review">
     <p class="eyebrow">Terugblik</p>
     <h2>Wat veranderde er sinds het begin?</h2>
     <p class="intro">Per onderwerp: hoe het was bij de eerste verandering, en hoe het nu is.</p>

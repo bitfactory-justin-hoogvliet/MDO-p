@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vReveal } from '@/lib/reveal'
 import { computed, ref, watch } from 'vue'
 import type { Domain, JourneyResponse } from '@/api/types'
 import FilterBar from '@/components/shared/FilterBar.vue'
@@ -79,6 +80,7 @@ watch([events, carePlanItems], ([eventList, items]) => {
     </div>
 
     <TimelineTrack
+      v-reveal
       :phases="phases"
       :events="events"
       :reference-date="journey.referenceDate"
@@ -90,7 +92,7 @@ watch([events, carePlanItems], ([eventList, items]) => {
 
     <TimelineLegend />
 
-    <section v-if="measurements.length" class="numbers">
+    <section v-if="measurements.length" v-reveal class="numbers">
       <h3>Verloop in cijfers</h3>
       <div class="charts">
         <MeasurementChart

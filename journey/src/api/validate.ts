@@ -20,11 +20,14 @@ export function validateJourney(input: unknown): string[] {
   if (!isObject(input)) return ['De response is geen JSON-object.']
   const j = input as Partial<JourneyResponse>
 
+  // Client fields may be empty: the app then shows "niet gevuld" instead of refusing the journey.
   if (!isObject(j.client)) add('"client" ontbreekt.')
   else {
     for (const key of ['name', 'birthDate', 'recordNumber', 'ward'] as const) {
-      if (!isText(j.client[key])) add(`"client.${key}" ontbreekt.`)
+      if (typeof j.client[key] !== 'string') add(`"client.${key}" moet een tekst zijn.`)
     }
+    if (j.client.birthDate && !isIsoDate(j.client.birthDate, true))
+      add('"client.birthDate" moet een volledige datum zijn (jjjj-mm-dd).')
     if (!Array.isArray(j.client.diagnoses)) add('"client.diagnoses" moet een lijst zijn.')
   }
 
@@ -134,7 +137,29 @@ export function validateJourney(input: unknown): string[] {
     })
   }
 
-  checkFamilyTexts(input, '', add)
+  for (const key of ['keyPoints', 'attentionPoints'] as const) {
+    if (j[key] === undefined) continue
+    list(j[key], key, add).forEach((p, i) => {
+      if (!isText(p.text)) add(`${key}[${i}]: "text" ontbreekt.`)
+      if (p.date !== undefined && !isIsoDate(p.date)) add(`${key}[${i}]: "date" is geen datum.`)
+    })
+  }
+  if (j.abbreviations !== undefined)
+    list(j.abbreviations, 'abbreviations', add).forEach((a, i) => {
+      if (!isText(a.abbreviation) || !isText(a.meaning))
+        add(`abbreviations[${i}]: "abbreviation" en "meaning" zijn verplicht.`)
+    })
+  if (j.meta !== undefined) {
+    if (!isObject(j.meta)) add('"meta" moet een object zijn.')
+    else {
+      for (const key of ['notAvailable', 'warnings', 'demoFields'] as const)
+        list(j.meta[key], `meta.${key}`, add)
+      if (typeof j.meta.demoData !== 'boolean') add('"meta.demoData" moet true of false zijn.')
+    }
+  }
+
+  // availability is set by the app, not by the API; its "family" key is a status, not texts.
+  checkFamilyTexts({ ...(input as object), availability: undefined }, '', add)
 
   return errors
 }

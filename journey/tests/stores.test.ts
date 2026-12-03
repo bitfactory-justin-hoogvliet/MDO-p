@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import mock from '../public/mock/journey.json'
+import flowJourney from './fixtures/flow-journey.json'
 import { nextTick } from 'vue'
 import type { JourneyEvent } from '@/api/types'
+import { isDemoPath } from '@/lib/route'
 import { useJourneyStore } from '@/stores/journey'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -17,21 +19,114 @@ describe('journey store', () => {
   beforeEach(() => setActivePinia(createPinia()))
   afterEach(() => vi.unstubAllGlobals())
 
-  it('calls the API only once, even with concurrent and repeated loads', async () => {
+  it('fetches nothing until load() is called', () => {
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+    const store = useJourneyStore()
+
+    expect(store.status).toBe('idle')
+    expect(store.data).toBeNull()
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('demo: loads the local mock only once, even with concurrent and repeated loads', async () => {
     const fetchMock = vi.fn(async () => jsonResponse(mock))
     vi.stubGlobal('fetch', fetchMock)
     const store = useJourneyStore()
 
-    await Promise.all([store.load(), store.load(), store.load()])
-    await store.load()
+    await Promise.all([store.load('demo'), store.load('demo'), store.load('demo')])
+    await store.load('demo')
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
     expect(fetchMock.mock.calls[0]).toEqual([
       expect.stringContaining('mock/journey.json'),
       expect.objectContaining({ method: 'GET' }),
     ])
+    expect(store.source).toBe('demo')
     expect(store.status).toBe('ready')
     expect(store.data?.client.name).toBe('Mevr. A. de Vries')
+  })
+
+  it('flow: posts the payload to the proxy, without an API key in the browser', async () => {
+    const fetchMock = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(async () =>
+      jsonResponse(mock),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    const store = useJourneyStore()
+
+    await store.load('flow')
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const [url, init] = fetchMock.mock.calls[0]!
+    expect(url).toBe('/api/flow')
+    expect(init.method).toBe('POST')
+    expect(init.headers).not.toHaveProperty('x-api-key')
+    expect(JSON.parse(init.body as string)).toEqual({
+      output_type: 'chat',
+      input_type: 'text',
+      input_value: expect.any(String),
+      session_id: expect.any(String),
+    })
+    expect(store.source).toBe('flow')
+    expect(store.status).toBe('ready')
+  })
+
+  it('flow: loads the journey from a Langflow answer with gaps', async () => {
+    const envelope = {
+      outputs: [{ outputs: [{ results: { message: { text: JSON.stringify(flowJourney) } } }] }],
+    }
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => jsonResponse(envelope)),
+    )
+    const store = useJourneyStore()
+
+    await store.load('flow')
+    expect(store.error).toBeNull()
+    expect(store.status).toBe('ready')
+    expect(store.data?.client.name).toBe('Dhr. J. Pietersen')
+    expect(store.data?.carePlan.items).toEqual([])
+    expect(store.data?.meta?.demoData).toBe(true)
+  })
+
+  it('flow: explains when the answer holds no patient data', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => jsonResponse({ outputs: [{ text: 'Ik weet het niet.' }] })),
+    )
+    const store = useJourneyStore()
+
+    await store.load('flow')
+    expect(store.status).toBe('error')
+    expect(store.error).toContain('geen patiëntdata')
+    expect(store.errorDetails[0]).toContain('outputs')
+  })
+
+  it('flow: shows the error message of the API', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => jsonResponse({ detail: 'Flow niet gevonden' }, 404)),
+    )
+    const store = useJourneyStore()
+
+    await store.load('flow')
+    expect(store.status).toBe('error')
+    expect(store.error).toContain('HTTP 404')
+    expect(store.error).toContain('Flow niet gevonden')
+  })
+
+  it('flow: shows a readable error when there is no connection', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new TypeError('Failed to fetch')
+      }),
+    )
+    const store = useJourneyStore()
+
+    await store.load('flow')
+    expect(store.status).toBe('error')
+    expect(store.error).toContain('geen verbinding')
   })
 
   it('shows a readable error and allows a retry', async () => {
@@ -42,11 +137,11 @@ describe('journey store', () => {
     vi.stubGlobal('fetch', fetchMock)
     const store = useJourneyStore()
 
-    await store.load()
+    await store.load('demo')
     expect(store.status).toBe('error')
     expect(store.error).toContain('HTTP 503')
 
-    await store.load()
+    await store.load('demo')
     expect(store.status).toBe('ready')
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
@@ -58,9 +153,19 @@ describe('journey store', () => {
     )
     const store = useJourneyStore()
 
-    await store.load()
+    await store.load('flow')
     expect(store.status).toBe('error')
     expect(store.errorDetails.length).toBeGreaterThan(0)
+  })
+})
+
+describe('demo deep link', () => {
+  it('recognises /demo-data, also under a sub path or with a trailing slash', () => {
+    expect(isDemoPath('/demo-data')).toBe(true)
+    expect(isDemoPath('/demo-data/')).toBe(true)
+    expect(isDemoPath('/journey/demo-data')).toBe(true)
+    expect(isDemoPath('/')).toBe(false)
+    expect(isDemoPath('/demo')).toBe(false)
   })
 })
 
