@@ -146,16 +146,23 @@ describe('journey store', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
-  it('rejects a response that does not match the contract', async () => {
+  it('loads a response with broken parts and lists what was left out', async () => {
+    const broken = {
+      ...mock,
+      events: [...mock.events, { ...mock.events[0], id: 'kapot', date: 'x' }],
+    }
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => jsonResponse({ client: {} })),
+      vi.fn(async () => jsonResponse(broken)),
     )
     const store = useJourneyStore()
 
     await store.load('flow')
-    expect(store.status).toBe('error')
-    expect(store.errorDetails.length).toBeGreaterThan(0)
+    expect(store.status).toBe('ready')
+    expect(store.data?.events).toHaveLength(mock.events.length)
+    expect(store.issues).toEqual([
+      expect.objectContaining({ path: `events[${mock.events.length}]`, fix: 'Niet getoond.' }),
+    ])
   })
 })
 

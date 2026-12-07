@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import mock from '../public/mock/journey.json'
 import fixture from './fixtures/flow-journey.json'
-import { parseJourney } from '@/api/journey'
+import { checkJourneyData } from '@/lib/dataCheck'
 import {
   computeAvailability,
   fieldLabel,
@@ -9,6 +9,8 @@ import {
   missingFields,
   valueStatus,
 } from '@/lib/availability'
+
+const parseJourney = (body: unknown) => checkJourneyData(body).journey
 
 describe('availability', () => {
   it('demo data: every field is filled and nothing is missing', () => {

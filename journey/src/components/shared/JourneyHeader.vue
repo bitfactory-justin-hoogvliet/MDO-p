@@ -4,7 +4,7 @@ import type { JourneyResponse } from '@/api/types'
 import AudienceToggle from '@/components/shared/AudienceToggle.vue'
 import BrandLogo from '@/components/shared/BrandLogo.vue'
 import MissingData from '@/components/shared/MissingData.vue'
-import { FIELD_STATUS_EXPLANATIONS, fieldLabel, missingFields } from '@/lib/availability'
+import { fieldLabel, missingFields } from '@/lib/availability'
 import { age, formatDate } from '@/lib/format'
 import { useJourneyStore } from '@/stores/journey'
 import { useSettingsStore } from '@/stores/settings'
@@ -30,8 +30,11 @@ const demoNote = computed(() => {
   return fields.length ? `Demo · fictief ingevuld: ${fields.join(', ')}` : 'Demo · deels fictief'
 })
 
-/** What the source left empty or did not send at all. */
-const missing = computed(() => missingFields(props.journey))
+/** How many parts are listed in the data check at the bottom of the page (DataReport). */
+const reportCount = computed(() => {
+  const missing = missingFields(props.journey)
+  return missing.notFetched.length + missing.empty.length + journeyStore.issues.length
+})
 
 /** In the family view: without family texts, the professional texts are shown. */
 const familyTextsStatus = computed(() =>
@@ -41,8 +44,7 @@ const familyTextsStatus = computed(() =>
 const hasNotices = computed(
   () =>
     (meta.value?.warnings.length ?? 0) > 0 ||
-    missing.value.empty.length > 0 ||
-    missing.value.notFetched.length > 0 ||
+    reportCount.value > 0 ||
     familyTextsStatus.value !== 'gevuld',
 )
 </script>
@@ -97,13 +99,10 @@ const hasNotices = computed(
       <ul v-if="meta?.warnings.length" class="warnings" role="alert">
         <li v-for="warning in meta.warnings" :key="warning">{{ warning }}</li>
       </ul>
-      <p v-if="missing.notFetched.length" class="missing niet-opgehaald">
-        <strong :title="FIELD_STATUS_EXPLANATIONS['niet-opgehaald']">Niet opgehaald:</strong>
-        {{ missing.notFetched.map((f) => f.label).join(', ') }}
-      </p>
-      <p v-if="missing.empty.length" class="missing leeg">
-        <strong :title="FIELD_STATUS_EXPLANATIONS.leeg">Niet gevuld:</strong>
-        {{ missing.empty.map((f) => f.label).join(', ') }}
+      <p v-if="reportCount" class="missing niet-opgehaald">
+        <strong>{{ reportCount }} {{ reportCount === 1 ? 'onderdeel' : 'onderdelen' }}</strong>
+        {{ reportCount === 1 ? 'ontbreekt of is' : 'ontbreken of zijn' }} niet ingeladen.
+        <a href="#datacontrole">Bekijk de controle onderaan</a>
       </p>
       <p v-if="familyTextsStatus !== 'gevuld'" class="missing">
         Teksten voor familie zijn
