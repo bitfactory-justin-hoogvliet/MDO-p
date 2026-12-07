@@ -2,6 +2,7 @@
 import { computed, watch, type Component } from 'vue'
 import type { JourneyResponse } from '@/api/types'
 import MdoPrep from '@/components/prep/MdoPrep.vue'
+import DataReport from '@/components/shared/DataReport.vue'
 import DetailHost from '@/components/shared/DetailHost.vue'
 import JourneyHeader from '@/components/shared/JourneyHeader.vue'
 import ReportNotes from '@/components/shared/ReportNotes.vue'
@@ -47,6 +48,8 @@ const views: Record<Variant, Component> = {
       <!-- Key points, attention points and abbreviations; marked when the source left them out. -->
       <ReportNotes :journey="shown" />
       <component :is="views[settings.variant]" :journey="shown" />
+      <!-- At the bottom: what the AI did not fetch, what was empty and what could not be loaded. -->
+      <DataReport :journey="shown" />
     </main>
     <VariantSwitcher />
     <DetailHost :journey="shown" />

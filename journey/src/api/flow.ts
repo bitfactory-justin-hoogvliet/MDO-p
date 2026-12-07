@@ -1,5 +1,4 @@
-import { JourneyFetchError, parseJourney } from './journey'
-import type { JourneyResponse } from './types'
+import { JourneyFetchError } from './journey'
 
 /**
  * Call to the AI flow. The browser posts to the local proxy path; the Vite server forwards
@@ -81,11 +80,11 @@ export async function sendFlowMessage(
 }
 
 /**
- * Fetch the patient's journey through the AI flow. The answer goes through the same
- * parseJourney() as the demo data.
+ * Fetch the patient data through the AI flow. The content is checked by the store
+ * (see lib/dataCheck.ts), the same way as the demo data.
  */
-export async function fetchPatientJourney(): Promise<JourneyResponse> {
-  return parseJourney(await sendFlowMessage(PATIENT_DATA_INPUT), 'De AI-flow')
+export function fetchPatientData(): Promise<FlowResponse> {
+  return sendFlowMessage(PATIENT_DATA_INPUT)
 }
 
 /** Best-effort message from an error body: { error }, { detail } or { message }, else the text. */
